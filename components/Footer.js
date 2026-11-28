@@ -13,6 +13,9 @@ export default function Footer() {
           <Link href="/learn" className="editorial-link">
             /learn
           </Link>
+          <Link href="/playground" className="editorial-link">
+            /playground
+          </Link>
           {CONTACT.map((c) => (
             <a
               key={c.n}

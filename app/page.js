@@ -35,6 +35,9 @@ export default function HomePage() {
                 <Link href="/learn" className="btn-primary">
                   {t.hero.ctaLearn}
                 </Link>
+                <Link href="/playground" className="btn-secondary">
+                  {t.hero.ctaPlayground}
+                </Link>
                 <a href="#projects" className="btn-secondary">
                   {t.hero.ctaProjects}
                 </a>

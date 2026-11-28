@@ -14,6 +14,7 @@ export const UI_COPY = {
       projects: "Karya",
       experience: "Pengalaman",
       learn: "/learn",
+      playground: "/playground",
       contact: "Kontak",
       search: "Cari",
       menuOpen: "Menu",
@@ -26,6 +27,7 @@ export const UI_COPY = {
     hero: {
       statusLabel: "Tersedia untuk kolaborasi riset & keamanan",
       ctaLearn: "Buka catatan /learn",
+      ctaPlayground: "Buka /playground",
       ctaProjects: "Lihat proyek",
       avatarAlt: "Foto profil Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
@@ -86,6 +88,7 @@ export const UI_COPY = {
       reset: "Reset pencarian",
       groups: {
         learn: "Catatan /learn",
+        playground: "Playground Rust",
         project: "Proyek",
         cert: "Sertifikasi",
         experience: "Pengalaman",
@@ -100,6 +103,7 @@ export const UI_COPY = {
       projects: "Projects",
       experience: "Work record",
       learn: "/learn",
+      playground: "/playground",
       contact: "Contact",
       search: "Search",
       menuOpen: "Menu",
@@ -112,6 +116,7 @@ export const UI_COPY = {
     hero: {
       statusLabel: "Open to security research & engineering work",
       ctaLearn: "Open /learn notebook",
+      ctaPlayground: "Open /playground",
       ctaProjects: "Inspect projects",
       avatarAlt: "Portrait of Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
@@ -172,6 +177,7 @@ export const UI_COPY = {
       reset: "Clear search",
       groups: {
         learn: "/learn Notebook",
+        playground: "/playground Challenges",
         project: "Projects",
         cert: "Certifications",
         experience: "Work Record",
