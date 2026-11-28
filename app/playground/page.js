@@ -1,390 +1,660 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { PLAYGROUND_CHALLENGES, PLAYGROUND_COPY } from "../../data/playground";
-import { useSite } from "../../components/SiteProvider";
 
-const STORAGE_KEY = "portfolio-playground-reviewed";
+import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useSite } from "../../components/SiteProvider";
+import {
+  PLAYGROUND_PHASES,
+  PLAYGROUND_COPY,
+  PLAYGROUND_CHALLENGES,
+} from "../../data/playground";
+
+const STORAGE_KEY = "kartiko_playground_reviewed_v2";
+const FLAG_REGEX = /^FLAG\{[A-Za-z0-9_:-]{6,64}\}$/;
+const DEFAULT_PHASE_ID = "phase-1";
+
+function renderNumberedCode(source) {
+  const lines = source.split("\n");
+  return lines.map((line, idx) => (
+    <span key={idx} className="code-line">
+      <span className="code-line-no" aria-hidden="true">
+        {String(idx + 1).padStart(2, "0")}
+      </span>
+      <span className="code-line-text">{line.length ? line : " "}</span>
+    </span>
+  ));
+}
 
 export default function PlaygroundPage() {
   const { lang } = useSite();
-  const pt = PLAYGROUND_COPY[lang];
+  const pt = PLAYGROUND_COPY[lang] || PLAYGROUND_COPY.en;
 
+  const [selectedPhaseId, setSelectedPhaseId] = useState(DEFAULT_PHASE_ID);
   const [tierFilter, setTierFilter] = useState("all");
-  const [selectedId, setSelectedId] = useState(null);
-  const [codeView, setCodeView] = useState("vulnerable");
+  const [activeId, setActiveId] = useState(null);
+  const [codeTab, setCodeTab] = useState("challenge");
+  const [copiedId, setCopiedId] = useState(null);
   const [reviewedIds, setReviewedIds] = useState([]);
-  const [copied, setCopied] = useState(false);
-
   const [flagInput, setFlagInput] = useState("");
-  const [flagState, setFlagState] = useState("idle");
-  const [flagMessage, setFlagMessage] = useState("");
+  const [flagState, setFlagState] = useState({ status: "idle", message: "" });
 
-  const workbenchHeadingRef = useRef(null);
+  const phaseTabRefs = useRef([]);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setReviewedIds(parsed);
+        if (Array.isArray(parsed)) {
+          setReviewedIds(parsed);
+        }
       }
-    } catch (err) {
-      // Ignore storage read errors in restricted environments.
+    } catch {
+      // Ignore storage errors
     }
-  }, []);
 
-  useEffect(() => {
-    const syncFromHash = () => {
+    const applyHash = () => {
       const hash = window.location.hash.replace(/^#/, "");
-      if (hash && PLAYGROUND_CHALLENGES.some((c) => c.id === hash)) {
-        setSelectedId(hash);
+      if (!hash) return;
+
+      const phaseMatch = PLAYGROUND_PHASES.find((p) => p.id === hash);
+      if (phaseMatch) {
+        setSelectedPhaseId(phaseMatch.id);
+        setActiveId(null);
+        setFlagInput("");
+        setFlagState({ status: "idle", message: "" });
+        return;
+      }
+
+      const chMatch = PLAYGROUND_CHALLENGES.find((c) => c.id === hash);
+      if (chMatch) {
+        setSelectedPhaseId(chMatch.phaseId || DEFAULT_PHASE_ID);
+        setActiveId(chMatch.id);
+        setCodeTab("challenge");
+        setFlagInput("");
+        setFlagState({ status: "idle", message: "" });
       }
     };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
+
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
   }, []);
 
-  const filteredChallenges = useMemo(() => {
-    if (tierFilter === "all") return PLAYGROUND_CHALLENGES;
-    return PLAYGROUND_CHALLENGES.filter((c) => c.tier === tierFilter);
-  }, [tierFilter]);
+  const currentPhase =
+    PLAYGROUND_PHASES.find((p) => p.id === selectedPhaseId) || PLAYGROUND_PHASES[0];
+  const isPhaseActive = currentPhase.status === "active";
 
-  const activeChallenge = useMemo(
-    () => PLAYGROUND_CHALLENGES.find((c) => c.id === selectedId) || null,
-    [selectedId]
+  const phaseChallenges = PLAYGROUND_CHALLENGES.filter(
+    (c) => (c.phaseId || DEFAULT_PHASE_ID) === currentPhase.id
   );
 
-  const reviewedCount = reviewedIds.length;
-  const reviewedPct = Math.round((reviewedCount / PLAYGROUND_CHALLENGES.length) * 100);
+  const filteredChallenges =
+    tierFilter === "all"
+      ? phaseChallenges
+      : phaseChallenges.filter((c) => c.tier.toLowerCase() === tierFilter);
 
-  const openChallenge = (id) => {
-    setSelectedId(id);
-    setCodeView("vulnerable");
-    setCopied(false);
+  const activeChallenge = isPhaseActive
+    ? PLAYGROUND_CHALLENGES.find((c) => c.id === activeId) || null
+    : null;
+
+  const selectPhase = (phaseId) => {
+    setSelectedPhaseId(phaseId);
+    setActiveId(null);
+    setCodeTab("challenge");
     setFlagInput("");
-    setFlagState("idle");
-    setFlagMessage("");
-    try {
-      window.history.replaceState(null, "", `#${id}`);
-    } catch (err) {
-      // Ignore history restriction errors.
-    }
-    requestAnimationFrame(() => workbenchHeadingRef.current?.focus());
+    setFlagState({ status: "idle", message: "" });
+    window.history.replaceState(null, "", `/playground#${phaseId}`);
   };
 
-  const closeWorkbench = () => {
-    setSelectedId(null);
-    setFlagState("idle");
-    setFlagMessage("");
-    try {
-      window.history.replaceState(null, "", "/playground");
-    } catch (err) {
-      // Ignore history restriction errors.
-    }
+  const onPhaseTabKeyDown = (e, idx) => {
+    const total = PLAYGROUND_PHASES.length;
+    let nextIdx = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % total;
+    if (e.key === "ArrowLeft") nextIdx = (idx - 1 + total) % total;
+    if (e.key === "Home") nextIdx = 0;
+    if (e.key === "End") nextIdx = total - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const targetPhase = PLAYGROUND_PHASES[nextIdx];
+    selectPhase(targetPhase.id);
+    phaseTabRefs.current[nextIdx]?.focus();
+  };
+
+  const openChallenge = (id) => {
+    setSelectedPhaseId(DEFAULT_PHASE_ID);
+    setActiveId(id);
+    setCodeTab("challenge");
+    setFlagInput("");
+    setFlagState({ status: "idle", message: "" });
+    window.history.replaceState(null, "", `/playground#${id}`);
+  };
+
+  const closeChallenge = () => {
+    setActiveId(null);
+    setFlagInput("");
+    setFlagState({ status: "idle", message: "" });
+    window.history.replaceState(null, "", "/playground#phase-1");
   };
 
   const toggleReviewed = (id) => {
     setReviewedIds((prev) => {
-      const exists = prev.includes(id);
-      const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch (err) {
-        // Ignore storage write errors.
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
       }
       return next;
     });
   };
 
-  const handleCopyCode = async () => {
-    if (!activeChallenge) return;
-    const text =
-      codeView === "vulnerable"
-        ? activeChallenge.vulnerableCode
-        : activeChallenge.defensiveCode;
+  const copySource = async (id, text) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch (err) {
-      setCopied(false);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId(null), 1600);
+    } catch {
+      setCopiedId(null);
     }
   };
 
-  const handleFlagSubmit = async (e) => {
+  const onSubmitFlag = async (e) => {
     e.preventDefault();
-    const raw = flagInput.trim();
-    if (!raw) {
-      setFlagState("error");
-      setFlagMessage(pt.flagErrorEmpty);
+    if (!activeChallenge) return;
+
+    const trimmed = flagInput.trim();
+    if (!trimmed) {
+      setFlagState({ status: "error", message: pt.flagEmptyError });
       return;
     }
 
-    if (!/^FLAG\{[^}\s]+\}$/.test(raw)) {
-      setFlagState("error");
-      setFlagMessage(pt.flagErrorFormat);
+    if (!FLAG_REGEX.test(trimmed)) {
+      setFlagState({ status: "error", message: pt.flagFormatError });
       return;
     }
 
-    const apiEndpoint = process.env.NEXT_PUBLIC_PLAYGROUND_API;
-    if (!apiEndpoint) {
-      // TODO: Configure NEXT_PUBLIC_PLAYGROUND_API to validate submitted flags server-side.
-      setFlagState("unconfigured");
-      setFlagMessage(pt.flagUnconfigured);
+    const endpoint = process.env.NEXT_PUBLIC_PLAYGROUND_API;
+    if (!endpoint) {
+      setFlagState({ status: "unconfigured", message: pt.flagUnconfigured });
       return;
     }
 
-    setFlagState("loading");
-    setFlagMessage(pt.verifyingFlag);
+    setFlagState({ status: "loading", message: pt.flagChecking });
     try {
-      const res = await fetch(apiEndpoint, {
+      const res = await fetch(`${endpoint.replace(/\/$/, "")}/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           challengeId: activeChallenge.id,
-          flag: raw,
+          flag: trimmed,
         }),
       });
       if (!res.ok) {
-        setFlagState("error");
-        setFlagMessage(pt.flagNetworkError);
+        setFlagState({ status: "error", message: pt.flagNetworkError });
         return;
       }
       const data = await res.json();
-      if (data && data.verified) {
-        setFlagState("success");
-        setFlagMessage(data.message || "Verified");
-        if (!reviewedIds.includes(activeChallenge.id)) {
-          toggleReviewed(activeChallenge.id);
-        }
+      if (data?.verified) {
+        setFlagState({ status: "verified", message: pt.flagVerified });
       } else {
-        setFlagState("error");
-        setFlagMessage((data && data.message) || pt.flagErrorFormat);
+        setFlagState({ status: "error", message: pt.flagRejected });
       }
-    } catch (err) {
-      setFlagState("error");
-      setFlagMessage(pt.flagNetworkError);
+    } catch {
+      setFlagState({ status: "error", message: pt.flagNetworkError });
     }
   };
 
+  const totalPhase1 = PLAYGROUND_CHALLENGES.length;
+  const basicCount = phaseChallenges.filter((c) => c.tier === "Basic").length;
+  const auditorCount = phaseChallenges.filter((c) => c.tier === "Auditor").length;
+  const reviewedCount = reviewedIds.filter((id) =>
+    phaseChallenges.some((c) => c.id === id)
+  ).length;
+
+  const isFlagOk = flagState.status === "verified";
+  const displayedCode = activeChallenge
+    ? codeTab === "defensive"
+      ? activeChallenge.defensiveCode
+      : activeChallenge.playableCode
+    : "";
+
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="band-plain">
+      <section className="section playground-section">
         <div className="container">
-          <div className="playground-header">
-            <div>
-              <p className="section-eyebrow">{pt.eyebrow}</p>
-              <h1 className="notebook-title">{pt.title}</h1>
-              <p className="notebook-intro">{pt.intro}</p>
+          <div className="page-header-block">
+            <div className="page-nav-links">
+              <Link href="/" className="back-link">
+                &larr; {pt.backHome}
+              </Link>
+              <Link href="/learn#solana-roadmap" className="back-link">
+                {pt.viewRoadmap} &rarr;
+              </Link>
             </div>
 
-            <div className="playground-progress-card">
-              <div className="progress-meta-row">
-                <span>{pt.progressLabel}</span>
-                <span>
-                  {reviewedCount} / {PLAYGROUND_CHALLENGES.length}
-                </span>
-              </div>
-              <div
-                className="progress-track"
-                role="progressbar"
-                aria-label={pt.progressLabel}
-                aria-valuenow={reviewedPct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <div className="progress-fill" style={{ width: `${reviewedPct}%` }} />
-              </div>
+            <div className="eyebrow" style={{ marginTop: "20px" }}>
+              {pt.pageTag}
+            </div>
+            <h1 className="page-title">{pt.title}</h1>
+            <p className="page-lead">{pt.lead}</p>
+          </div>
+
+          <div
+            className="phase-roadmap-bar"
+            aria-label={pt.phasesHeading}
+          >
+            <div className="phase-bar-head">
+              <span className="section-label">{pt.phasesHeading}</span>
+              <span className="phase-bar-hint">{pt.phaseSwitchHint}</span>
+            </div>
+
+            <div
+              className="phase-tabs"
+              role="tablist"
+              aria-label={pt.phasesHeading}
+            >
+              {PLAYGROUND_PHASES.map((phase, idx) => {
+                const selected = phase.id === currentPhase.id;
+                const isOpenPhase = phase.status === "active";
+                return (
+                  <button
+                    key={phase.id}
+                    ref={(el) => {
+                      phaseTabRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`tab-${phase.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${phase.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    className={`phase-tab ${selected ? "active" : ""} ${
+                      isOpenPhase ? "is-open" : "is-locked"
+                    }`}
+                    onClick={() => selectPhase(phase.id)}
+                    onKeyDown={(e) => onPhaseTabKeyDown(e, idx)}
+                  >
+                    <span className="phase-tab-top">
+                      <span className="phase-tab-num">{phase.label[lang]}</span>
+                      <span
+                        className={`phase-status-badge ${
+                          isOpenPhase ? "active" : "coming"
+                        }`}
+                      >
+                        {isOpenPhase ? pt.activePhaseBadge : pt.comingSoonBadge}
+                      </span>
+                    </span>
+                    <span className="phase-tab-title">{phase.title[lang]}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {!activeChallenge ? (
-            <>
-              <div
-                className="filter-row"
-                role="group"
-                aria-label={pt.tierFilterLabel}
-              >
-                {pt.tiers.map((tier) => (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    className="filter-btn"
-                    aria-pressed={tierFilter === tier.id}
-                    onClick={() => setTierFilter(tier.id)}
-                  >
-                    {tier.label}
-                  </button>
-                ))}
-              </div>
+          <div
+            id={`panel-${currentPhase.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${currentPhase.id}`}
+            className="playground-workspace"
+          >
+            {!isPhaseActive ? (
+              <div className="coming-soon-card">
+                <div className="coming-soon-top">
+                  <span className="coming-soon-pill">
+                    {currentPhase.label[lang]} · {pt.comingSoonBadge}
+                  </span>
+                  <span className="tag-chip">{currentPhase.progress[lang]}</span>
+                </div>
+                <h2 className="coming-soon-title">
+                  {currentPhase.title[lang]}
+                </h2>
+                <p className="coming-soon-lead">{currentPhase.summary[lang]}</p>
 
-              {filteredChallenges.length === 0 ? (
-                <div className="empty-box">
-                  <p style={{ fontWeight: 500 }}>{pt.emptyTitle}</p>
-                  <p style={{ color: "var(--text-muted)", fontSize: "14px" }}>
-                    {pt.emptyHint}
-                  </p>
+                <div className="coming-soon-notice">
+                  <strong>{pt.comingSoonNoticeTitle}</strong>
+                  <p>{pt.comingSoonNoticeBody}</p>
+                </div>
+
+                <div className="coming-soon-scope">
+                  <div className="coming-soon-scope-label">
+                    {pt.comingSoonScopeLabel}
+                  </div>
+                  <ul className="coming-soon-scope-list">
+                    {currentPhase.scope.map((item) => (
+                      <li key={item} className="tag-chip">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="coming-soon-actions">
                   <button
                     type="button"
-                    className="btn-secondary"
-                    onClick={() => setTierFilter("all")}
+                    className="btn-primary"
+                    onClick={() => selectPhase("phase-1")}
                   >
-                    {pt.resetFilter}
+                    &larr; {pt.backToGrid}
                   </button>
-                </div>
-              ) : (
-                <div className="challenge-grid">
-                  {filteredChallenges.map((ch) => {
-                    const isDone = reviewedIds.includes(ch.id);
-                    return (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        className="challenge-card"
-                        onClick={() => openChallenge(ch.id)}
-                      >
-                        <div className="challenge-card-top">
-                          <span className="module-num">#{ch.num}</span>
-                          <span className="tag-chip">{ch.tier}</span>
-                        </div>
-                        <h2 className="challenge-card-title">{ch.title}</h2>
-                        <p className="challenge-card-summary">{ch.summary[lang]}</p>
-                        <div className="challenge-card-foot">
-                          <span className="project-file">{ch.moduleRef}</span>
-                          <span
-                            className={`status-pill ${isDone ? "is-active" : ""}`}
-                          >
-                            {isDone ? pt.reviewedBadge : pt.unreviewedBadge}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="workbench-wrap">
-              <div className="workbench-topbar">
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={closeWorkbench}
-                >
-                  {pt.backToGrid}
-                </button>
-                <div className="workbench-badges">
-                  <span className="tag-chip">{activeChallenge.tier}</span>
-                  <Link href={activeChallenge.moduleAnchor} className="btn-secondary">
-                    {pt.relatedModuleLabel}: {activeChallenge.moduleRef}
+                  <Link href={currentPhase.learnHref} className="btn-secondary">
+                    {pt.viewRoadmap}
                   </Link>
                 </div>
               </div>
+            ) : !activeChallenge ? (
+              <>
+                <div className="phase-overview-card">
+                  <div className="phase-overview-main">
+                    <div className="phase-overview-top">
+                      <span className="tag-chip">
+                        {currentPhase.label[lang]} · {pt.activePhaseBadge}
+                      </span>
+                      <span className="tag-chip">
+                        {currentPhase.progress[lang]}
+                      </span>
+                    </div>
+                    <h2 className="phase-overview-title">
+                      {currentPhase.title[lang]}
+                    </h2>
+                    <p className="phase-overview-desc">
+                      {currentPhase.summary[lang]}
+                    </p>
+                  </div>
 
-              <div className="workbench-head">
-                <p className="section-eyebrow">
-                  {pt.workbenchEyebrow} #{activeChallenge.num}
-                </p>
-                <h2
-                  ref={workbenchHeadingRef}
-                  tabIndex={-1}
-                  className="section-heading"
+                  <div className="playground-progress-card">
+                    <div className="playground-stat-item">
+                      <span className="playground-stat-label">
+                        {pt.progressLabel}
+                      </span>
+                      <span className="playground-stat-val">01-08</span>
+                    </div>
+                    <div className="playground-stat-item">
+                      <span className="playground-stat-label">
+                        {pt.reviewedCountLabel}
+                      </span>
+                      <span className="playground-stat-val">
+                        {reviewedCount} / {totalPhase1}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="filter-row"
+                  role="group"
+                  aria-label={pt.tierFilterLabel}
                 >
-                  {activeChallenge.title}
-                </h2>
-                <p className="section-lead">{activeChallenge.objective[lang]}</p>
-              </div>
-
-              <div className="code-panel">
-                <div className="code-panel-bar">
-                  <div
-                    className="segmented-control"
-                    role="group"
-                    aria-label={pt.patternGroupLabel}
-                  >
-                    <button
-                      type="button"
-                      className="segmented-btn"
-                      aria-pressed={codeView === "vulnerable"}
-                      onClick={() => setCodeView("vulnerable")}
-                    >
-                      {pt.vulnerableTab}
-                    </button>
-                    <button
-                      type="button"
-                      className="segmented-btn"
-                      aria-pressed={codeView === "defensive"}
-                      onClick={() => setCodeView("defensive")}
-                    >
-                      {pt.defensiveTab}
-                    </button>
-                  </div>
-
                   <button
                     type="button"
-                    className="btn-secondary"
-                    onClick={handleCopyCode}
+                    className={`filter-btn ${
+                      tierFilter === "all" ? "active" : ""
+                    }`}
+                    aria-pressed={tierFilter === "all"}
+                    onClick={() => setTierFilter("all")}
                   >
-                    {copied ? pt.copiedCode : pt.copyCode}
+                    {pt.tierAll} ({phaseChallenges.length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`filter-btn ${
+                      tierFilter === "basic" ? "active" : ""
+                    }`}
+                    aria-pressed={tierFilter === "basic"}
+                    onClick={() => setTierFilter("basic")}
+                  >
+                    {pt.tierBasic} ({basicCount})
+                  </button>
+                  <button
+                    type="button"
+                    className={`filter-btn ${
+                      tierFilter === "auditor" ? "active" : ""
+                    }`}
+                    aria-pressed={tierFilter === "auditor"}
+                    onClick={() => setTierFilter("auditor")}
+                  >
+                    {pt.tierAuditor} ({auditorCount})
                   </button>
                 </div>
 
-                <pre className="playground-code-pre">
-                  <code>
-                    {(codeView === "vulnerable"
-                      ? activeChallenge.vulnerableCode
-                      : activeChallenge.defensiveCode
-                    )
-                      .split("\n")
-                      .map((line, i) => (
-                        <span key={i} className="code-line">
-                          <span className="code-line-num" aria-hidden="true">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span>{line}</span>
-                        </span>
-                      ))}
-                  </code>
-                </pre>
-              </div>
+                {filteredChallenges.length === 0 ? (
+                  <div className="empty-state">{pt.emptyState}</div>
+                ) : (
+                  <div className="challenge-grid">
+                    {filteredChallenges.map((ch) => {
+                      const isReviewed = reviewedIds.includes(ch.id);
+                      const repoStatusLabel =
+                        ch.moduleStatus === "Done"
+                          ? pt.doneStatus
+                          : pt.inProgressStatus;
+                      return (
+                        <article
+                          key={ch.id}
+                          id={ch.id}
+                          className="challenge-card"
+                        >
+                          <div className="challenge-card-top">
+                            <span className="challenge-num">#{ch.num}</span>
+                            <div className="challenge-meta-badges">
+                              <span
+                                className={`challenge-tier ${
+                                  ch.tier === "Auditor" ? "auditor" : "basic"
+                                }`}
+                              >
+                                {ch.tier}
+                              </span>
+                              <span className="tag-chip">
+                                {repoStatusLabel}
+                              </span>
+                              {isReviewed && (
+                                <span className="challenge-reviewed-pill">
+                                  {pt.reviewedBadge}
+                                </span>
+                              )}
+                            </div>
+                          </div>
 
-              <details className="phase-details" open>
-                <summary className="phase-summary">
-                  <span>{pt.learningSummary}</span>
-                  <span className="tag-chip">{activeChallenge.moduleRef}</span>
-                </summary>
-                <p className="workbench-mechanism">{activeChallenge.mechanism[lang]}</p>
-                <div className="workbench-cmd-box">
-                  <code>{activeChallenge.localCommand}</code>
-                </div>
-              </details>
+                          <h3 className="challenge-title">{ch.title}</h3>
+                          <p className="challenge-summary">{ch.summary[lang]}</p>
 
-              <div className="flag-panel">
-                <div className="flag-panel-head">
-                  <div>
-                    <h3 className="flag-panel-title">{pt.flagSectionTitle}</h3>
-                    <p className="flag-panel-note">{pt.flagSectionNote}</p>
+                          <div className="challenge-card-foot">
+                            <Link
+                              href={ch.moduleAnchor}
+                              className="challenge-module-link"
+                            >
+                              {ch.moduleRef}
+                            </Link>
+                            <button
+                              type="button"
+                              className="btn-secondary challenge-open-btn"
+                              onClick={() => openChallenge(ch.id)}
+                            >
+                              {pt.openLab} &rarr;
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
+                )}
+              </>
+            ) : (
+              <div className="workbench-shell">
+                <div className="workbench-topbar">
                   <button
                     type="button"
-                    className={
-                      reviewedIds.includes(activeChallenge.id)
-                        ? "btn-primary"
-                        : "btn-secondary"
-                    }
-                    onClick={() => toggleReviewed(activeChallenge.id)}
+                    className="btn-secondary workbench-back-btn"
+                    onClick={closeChallenge}
                   >
-                    {reviewedIds.includes(activeChallenge.id)
-                      ? pt.unmarkReviewed
-                      : pt.markReviewed}
+                    &larr; {pt.backToGrid}
                   </button>
+
+                  <div className="workbench-badges">
+                    <span
+                      className={`challenge-tier ${
+                        activeChallenge.tier === "Auditor"
+                          ? "auditor"
+                          : "basic"
+                      }`}
+                    >
+                      {activeChallenge.tier}
+                    </span>
+                    <span className="tag-chip">
+                      {activeChallenge.moduleStatus === "Done"
+                        ? pt.doneStatus
+                        : pt.inProgressStatus}
+                    </span>
+                    <Link
+                      href={activeChallenge.moduleAnchor}
+                      className="tag-chip"
+                    >
+                      {activeChallenge.moduleRef} &rarr;
+                    </Link>
+                  </div>
                 </div>
 
-                <form className="flag-form" onSubmit={handleFlagSubmit} noValidate>
-                  <div className="flag-field">
-                    <label htmlFor="playground-flag-input" className="flag-label">
+                <div className="workbench-header">
+                  <div className="challenge-num">
+                    #{activeChallenge.num} · {currentPhase.label[lang]}
+                  </div>
+                  <h2 className="workbench-title">{activeChallenge.title}</h2>
+                  <p className="workbench-summary">
+                    {activeChallenge.summary[lang]}
+                  </p>
+                </div>
+
+                {/* STEP 1 FIRST: Storytelling Learning Material grounded in Kartiko's notes */}
+                <article className="story-panel">
+                  <div className="step-section-head">
+                    <span className="step-badge">{pt.storyStepBadge}</span>
+                    <Link
+                      href={activeChallenge.moduleAnchor}
+                      className="challenge-module-link"
+                    >
+                      {activeChallenge.moduleRef}
+                    </Link>
+                  </div>
+
+                  <div className="story-blocks">
+                    <div className="story-block">
+                      <h3 className="story-block-heading">
+                        {pt.storyIntroHeading}
+                      </h3>
+                      <p className="story-block-text">
+                        {activeChallenge.story[lang]}
+                      </p>
+                    </div>
+
+                    <div className="story-two-col">
+                      <div className="story-block">
+                        <h3 className="story-block-heading">
+                          {pt.conceptHeading}
+                        </h3>
+                        <p className="story-block-text">
+                          {activeChallenge.learningMaterial.concept[lang]}
+                        </p>
+                      </div>
+
+                      <div className="story-block">
+                        <h3 className="story-block-heading">
+                          {pt.auditLensHeading}
+                        </h3>
+                        <p className="story-block-text">
+                          {activeChallenge.learningMaterial.auditLens[lang]}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                {/* STEP 2 SECOND: Complete Playable Rust Code after reading the material */}
+                <div className="code-panel">
+                  <div className="code-step-banner">
+                    <span className="step-badge">{pt.codeStepBadge}</span>
+                    <p className="code-step-lead">{pt.codeStepLead}</p>
+                  </div>
+
+                  <div className="code-panel-bar">
+                    <div
+                      className="segmented-control"
+                      role="tablist"
+                      aria-label={pt.codeStepBadge}
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={codeTab === "challenge"}
+                        className={codeTab === "challenge" ? "active" : ""}
+                        onClick={() => setCodeTab("challenge")}
+                      >
+                        {pt.tabChallenge}
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={codeTab === "defensive"}
+                        className={codeTab === "defensive" ? "active" : ""}
+                        onClick={() => setCodeTab("defensive")}
+                      >
+                        {pt.tabDefensive}
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="code-copy-btn"
+                      onClick={() =>
+                        copySource(
+                          `${activeChallenge.id}-${codeTab}`,
+                          displayedCode
+                        )
+                      }
+                    >
+                      {copiedId === `${activeChallenge.id}-${codeTab}`
+                        ? pt.copiedCode
+                        : pt.copyCode}
+                    </button>
+                  </div>
+
+                  <pre className="playground-code-pre">
+                    <code>{renderNumberedCode(displayedCode)}</code>
+                  </pre>
+
+                  <div className="workbench-cmd-strip">
+                    <span className="workbench-cmd-label">
+                      {pt.localRunLabel}:
+                    </span>
+                    <code className="workbench-cmd-code">
+                      {activeChallenge.localCommand}
+                    </code>
+                  </div>
+                </div>
+
+                {/* STEP 3: Review marker & Flag verifier */}
+                <div className="flag-panel">
+                  <div className="flag-panel-head">
+                    <div>
+                      <span className="step-badge">{pt.flagStepBadge}</span>
+                      <div className="flag-panel-title">{pt.flagLabel}</div>
+                    </div>
+                    <button
+                      type="button"
+                      className={`btn-secondary ${
+                        reviewedIds.includes(activeChallenge.id) ? "active" : ""
+                      }`}
+                      aria-pressed={reviewedIds.includes(activeChallenge.id)}
+                      onClick={() => toggleReviewed(activeChallenge.id)}
+                    >
+                      {reviewedIds.includes(activeChallenge.id)
+                        ? pt.reviewedBtnDone
+                        : pt.reviewedBtnMark}
+                    </button>
+                  </div>
+
+                  <form className="flag-form" onSubmit={onSubmitFlag} noValidate>
+                    <label htmlFor="playground-flag-input" className="sr-only">
                       {pt.flagLabel}
                     </label>
                     <input
@@ -394,39 +664,37 @@ export default function PlaygroundPage() {
                       value={flagInput}
                       onChange={(e) => {
                         setFlagInput(e.target.value);
-                        if (flagState !== "idle") {
-                          setFlagState("idle");
-                          setFlagMessage("");
+                        if (flagState.status !== "idle") {
+                          setFlagState({ status: "idle", message: "" });
                         }
                       }}
                       placeholder={pt.flagPlaceholder}
                       autoComplete="off"
-                      spellCheck={false}
-                      aria-invalid={flagState === "error"}
+                      spellCheck="false"
                     />
-                  </div>
-                  <button
-                    type="submit"
-                    className="btn-primary"
-                    disabled={flagState === "loading"}
-                  >
-                    {flagState === "loading" ? pt.verifyingFlag : pt.submitFlag}
-                  </button>
-                </form>
+                    <button
+                      type="submit"
+                      className="btn-primary flag-submit-btn"
+                      disabled={flagState.status === "loading"}
+                    >
+                      {flagState.status === "loading"
+                        ? pt.flagChecking
+                        : pt.flagSubmit}
+                    </button>
+                  </form>
 
-                {flagMessage && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className={`notice-box flag-status-${flagState}`}
-                    style={{ marginTop: "14px", marginBottom: 0 }}
-                  >
-                    {flagMessage}
-                  </div>
-                )}
+                  {flagState.status !== "idle" && (
+                    <p
+                      className={`flag-status-${flagState.status}`}
+                      role={isFlagOk ? "status" : "alert"}
+                    >
+                      {flagState.message}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
     </main>

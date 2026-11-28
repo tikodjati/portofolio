@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CERTS, EXP, PROJECTS, UI_COPY } from "../data/content";
 import { AWS_RED_TEAM_TRACK, CPTS_TRACK, RUST_MODULES, SOLANA_ROADMAP_PHASES, TRACK_OVERVIEW, WEB3_PREREQUISITES } from "../data/learn";
-import { PLAYGROUND_CHALLENGES } from "../data/playground";
+import { PLAYGROUND_CHALLENGES, PLAYGROUND_PHASES } from "../data/playground";
 import { useSite } from "./SiteProvider";
 
 export default function SearchDialog() {
@@ -89,6 +89,17 @@ export default function SearchDialog() {
         desc: ph.items.join(" / "),
         href: "/learn#solana-roadmap",
         keywords: `solana roadmap ${ph.phase} ${ph.title} ${ph.items.join(" ")}`,
+      });
+    });
+
+    PLAYGROUND_PHASES.forEach((ph) => {
+      items.push({
+        id: `pg-phase-${ph.id}`,
+        group: t.search.groups.playground,
+        title: `${ph.label[lang]}: ${ph.title[lang]}`,
+        desc: ph.progress[lang],
+        href: `/playground#${ph.id}`,
+        keywords: `playground phase ${ph.num} ${ph.title[lang]} ${ph.progress[lang]} ${ph.scope.join(" ")}`,
       });
     });
 
