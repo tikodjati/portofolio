@@ -2088,7 +2088,35 @@ input:focus-visible,
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
-  padding: 20px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.workbench-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.workbench-jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.workbench-jump-link:hover {
+  border-color: var(--text);
+  color: var(--text);
 }
 
 .step-section-head {
@@ -2097,26 +2125,22 @@ input:focus-visible,
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .story-blocks {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.story-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
+  min-width: 0;
 }
 
 .story-block {
-  padding: 15px 16px;
+  padding: 16px;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   background: var(--bg-subtle);
+  min-width: 0;
 }
 
 .story-block-narrative {
@@ -2124,7 +2148,7 @@ input:focus-visible,
 }
 
 .story-block-heading {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--text);
   margin: 0 0 6px 0;
@@ -2134,6 +2158,87 @@ input:focus-visible,
   font-size: 14px;
   line-height: 1.65;
   color: var(--text-secondary);
+}
+
+.lesson-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lesson-group-title {
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 4px 0 0 0;
+}
+
+.lesson-section-list,
+.audit-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lesson-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.audit-note-card {
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-bg);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  min-width: 0;
+}
+
+.lesson-card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px 0;
+}
+
+.lesson-card-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.lesson-mini-pre {
+  margin: 12px 0 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.lesson-checklist {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .code-panel {

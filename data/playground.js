@@ -14,8 +14,8 @@ export const PLAYGROUND_PHASES = [
     },
     learnHref: "/learn#module-01",
     summary: {
-      id: "Playground aktif berdasarkan progres saat ini di direktori Belajar Fase 1: 01-Hello-World hingga 08-Flow-of-Control. Setiap challenge diawali materi berbasis storytelling sebelum kode Rust lengkap siap kompilasi.",
-      en: "Active playground synced to current Phase 1 repository progress: 01-Hello-World through 08-Flow-of-Control. Each challenge opens with storytelling learning material before revealing full compilable Rust code.",
+      id: "Playground aktif berdasarkan progres saat ini di direktori Belajar Fase 1: 01-Hello-World hingga 08-Flow-of-Control. Setiap challenge memuat materi lengkap terstruktur dan perspektif auditor sebelum kode Rust siap kompilasi.",
+      en: "Active playground synced to current Phase 1 repository progress: 01-Hello-World through 08-Flow-of-Control. Each challenge presents complete modular lessons and auditor notes before compilable Rust code.",
     },
     scope: [
       "01-Hello-World (Done)",
@@ -137,14 +137,15 @@ export const PLAYGROUND_COPY = {
   id: {
     pageTag: "/playground",
     title: "Rust & Smart Contract Security Playground.",
-    lead: "Lab CTF 5 fase terinspirasi Casino Heist yang disusun dari progres belajarku. Fase 1 aktif mengikuti modul 01-08 saat ini: baca materi storytelling dan perspektif auditor terlebih dahulu, lalu mainkan kode Rust lengkapnya secara lokal.",
+    lead: "Lab CTF 5 fase terinspirasi Casino Heist yang disusun dari progres belajarku. Fase 1 aktif mengikuti modul 01-08 saat ini: pelajari materi lengkap dari catatan modul terlebih dahulu, pahami catatan auditor, lalu mainkan kode Rust lengkapnya secara lokal.",
     backHome: "Kembali ke Portofolio",
     viewRoadmap: "Buka Log & Roadmap /learn",
     phasesHeading: "Roadmap 5 Fase Playground",
     activePhaseBadge: "Aktif",
     comingSoonBadge: "Coming Soon",
     comingSoonNoticeTitle: "Fase Belum Terbuka",
-    comingSoonNoticeBody: "Tantangan interaktif untuk fase ini disiapkan bertahap setelah fondasi Rust Fase 1 selesai agar tiap lab benar-benar mengikuti hasil belajar nyata.",
+    comingSoonNoticeBody:
+      "Tantangan interaktif untuk fase ini disiapkan bertahap setelah fondasi Rust Fase 1 selesai agar tiap lab benar-benar mengikuti hasil belajar nyata.",
     comingSoonScopeLabel: "Cakupan Lab Terjadwal",
     tierAll: "Semua",
     tierBasic: "Basic",
@@ -157,12 +158,19 @@ export const PLAYGROUND_COPY = {
     doneStatus: "Selesai di Repo",
     inProgressStatus: "Sedang Dipelajari",
     backToGrid: "Kembali ke Daftar Fase 1",
-    storyStepBadge: "Langkah 1 · Materi & Storytelling",
+    jumpNavLabel: "Navigasi langkah workbench",
+    jumpToMaterial: "1. Materi Modul",
+    jumpToCode: "2. Kode Playable",
+    jumpToFlag: "3. Verifikasi Flag",
+    storyStepBadge: "Langkah 1 · Materi Lengkap & Storytelling",
     storyIntroHeading: "Latar Cerita Skenario",
-    conceptHeading: "Konsep Dasar Rust (Dari Catatan Belajar)",
-    auditLensHeading: "Perspektif Keamanan Smart Contract",
+    overviewHeading: "Gambaran Umum Modul",
+    coreConceptsHeading: "Materi Inti (Dari Modul Belajar)",
+    auditNotesHeading: "Catatan Khusus Security Auditor",
+    checklistHeading: "Bekal Sebelum Bermain Kode",
     codeStepBadge: "Langkah 2 · Kode Lengkap Siap Dimainkan",
-    codeStepLead: "Setelah memahami konsep cerita di atas, salin kode Challenge (main.rs) ke editor lokalmu, kerjakan bagian TODO auditor, dan kompilasi dengan rustc. Tab Defensive Reference menampilkan pola perbaikannya.",
+    codeStepLead:
+      "Setelah memahami materi di atas, salin Challenge Code (main.rs) ke editor lokalmu, periksa bagian TODO auditor, dan kompilasi dengan rustc. Tab Defensive Reference menampilkan pola perbaikannya.",
     tabChallenge: "Challenge Code (main.rs)",
     tabDefensive: "Defensive Reference",
     copyCode: "Salin Kode",
@@ -176,25 +184,30 @@ export const PLAYGROUND_COPY = {
     flagSubmit: "Verifikasi Flag",
     flagChecking: "Memeriksa...",
     flagEmptyError: "Masukkan flag dengan format FLAG{...} sebelum mengirim.",
-    flagFormatError: "Format flag harus FLAG{...} dengan 6-64 karakter alfanumerik, underscore, hyphen, atau titik dua.",
-    flagUnconfigured: "Server verifikasi jarak jauh belum dikonfigurasi pada deployment statis ini. Set NEXT_PUBLIC_PLAYGROUND_API untuk memvalidasi flag terhadap verifier eksternal.",
+    flagFormatError:
+      "Format flag harus FLAG{...} dengan 6-64 karakter alfanumerik, underscore, hyphen, atau titik dua.",
+    flagUnconfigured:
+      "Server verifikasi jarak jauh belum dikonfigurasi pada deployment statis ini. Set NEXT_PUBLIC_PLAYGROUND_API untuk memvalidasi flag terhadap verifier eksternal.",
     flagVerified: "Flag terverifikasi oleh server lab.",
     flagRejected: "Flag belum cocok menurut server verifikasi.",
-    flagNetworkError: "Gagal menghubungi server verifikasi lab. Pastikan layanan verifier aktif lalu coba lagi.",
+    flagNetworkError:
+      "Gagal menghubungi server verifikasi lab. Pastikan layanan verifier aktif lalu coba lagi.",
     emptyState: "Tidak ada tantangan Fase 1 pada filter ini.",
-    phaseSwitchHint: "Pilih fase untuk melihat tantangan aktif atau jadwal Fase 2-5",
+    phaseSwitchHint:
+      "Pilih fase untuk melihat tantangan aktif atau jadwal Fase 2-5",
   },
   en: {
     pageTag: "/playground",
     title: "Rust & Smart Contract Security Playground.",
-    lead: "A 5-phase CTF lab inspired by Casino Heist and grounded in my real study progress. Phase 1 follows modules 01-08: read the storytelling material and auditor perspective first, then compile and play the full Rust challenge locally.",
+    lead: "A 5-phase CTF lab inspired by Casino Heist and grounded in my real study progress. Phase 1 follows modules 01-08: study the full module notes and auditor perspective first, then compile and play the full Rust challenge locally.",
     backHome: "Back to Portfolio",
     viewRoadmap: "Open /learn Logs & Roadmap",
     phasesHeading: "5-Phase Playground Roadmap",
     activePhaseBadge: "Active",
     comingSoonBadge: "Coming Soon",
     comingSoonNoticeTitle: "Phase Locked (Coming Soon)",
-    comingSoonNoticeBody: "Interactive challenges for this phase unlock progressively after Phase 1 Rust fundamentals are completed so every lab stays tied to real study logs.",
+    comingSoonNoticeBody:
+      "Interactive challenges for this phase unlock progressively after Phase 1 Rust fundamentals are completed so every lab stays tied to real study logs.",
     comingSoonScopeLabel: "Planned Lab Scope",
     tierAll: "All",
     tierBasic: "Basic",
@@ -207,12 +220,19 @@ export const PLAYGROUND_COPY = {
     doneStatus: "Done in Repo",
     inProgressStatus: "In Progress",
     backToGrid: "Back to Phase 1 Challenges",
-    storyStepBadge: "Step 1 · Storytelling Material",
+    jumpNavLabel: "Workbench step navigation",
+    jumpToMaterial: "1. Full Lesson",
+    jumpToCode: "2. Playable Code",
+    jumpToFlag: "3. Verify Flag",
+    storyStepBadge: "Step 1 · Full Material & Storytelling",
     storyIntroHeading: "Scenario Narrative",
-    conceptHeading: "Rust Fundamental (From Study Notes)",
-    auditLensHeading: "Smart Contract Security Perspective",
+    overviewHeading: "Module Overview",
+    coreConceptsHeading: "Core Lesson Notes (From Repository)",
+    auditNotesHeading: "Security Auditor Notes",
+    checklistHeading: "Pre-Play Checklist",
     codeStepBadge: "Step 2 · Full Playable Rust Code",
-    codeStepLead: "Once you finish the story material above, copy the Challenge Code (main.rs) locally, solve the auditor TODO checks, and compile with rustc. Switch to Defensive Reference to inspect the hardened pattern.",
+    codeStepLead:
+      "Once you finish the lesson above, copy Challenge Code (main.rs) locally, solve the auditor TODO checks, and compile with rustc. Switch to Defensive Reference to inspect the hardened pattern.",
     tabChallenge: "Challenge Code (main.rs)",
     tabDefensive: "Defensive Reference",
     copyCode: "Copy Code",
@@ -226,13 +246,17 @@ export const PLAYGROUND_COPY = {
     flagSubmit: "Verify Flag",
     flagChecking: "Checking...",
     flagEmptyError: "Enter a flag in FLAG{...} format before submitting.",
-    flagFormatError: "Flag must follow FLAG{...} using 6-64 alphanumeric, underscore, hyphen, or colon characters.",
-    flagUnconfigured: "Remote flag verification is not configured on this static deployment. Set NEXT_PUBLIC_PLAYGROUND_API to validate flags against an external verifier.",
+    flagFormatError:
+      "Flag must follow FLAG{...} using 6-64 alphanumeric, underscore, hyphen, or colon characters.",
+    flagUnconfigured:
+      "Remote flag verification is not configured on this static deployment. Set NEXT_PUBLIC_PLAYGROUND_API to validate flags against an external verifier.",
     flagVerified: "Flag verified by the lab server.",
     flagRejected: "Flag rejected by the verification server.",
-    flagNetworkError: "Unable to reach the lab verification server. Confirm the verifier service is running and retry.",
+    flagNetworkError:
+      "Unable to reach the lab verification server. Confirm the verifier service is running and retry.",
     emptyState: "No Phase 1 challenges match this filter.",
-    phaseSwitchHint: "Select a phase to inspect active labs or Phase 2-5 previews",
+    phaseSwitchHint:
+      "Select a phase to inspect active labs or Phase 2-5 previews",
   },
 };
 
@@ -251,17 +275,76 @@ export const PLAYGROUND_CHALLENGES = [
       en: "Audit println! formatting, hex/binary specifiers, and Debug wrappers so program telemetry avoids leaking internal state or misleading operators.",
     },
     story: {
-      id: "Di SolVault CLI versi beta, seorang engineer meninggalkan log diagnostik bergaya catatan 01-Hello-World untuk memantau antrean transaksi. Saat insiden devnet terjadi, analis sadar positional specifier {0}/{1} tertukar sementara format {:x} mencetak nilai internal mentah ke log publik.",
-      en: "Inside SolVault CLI beta, an engineer left diagnostic logging adapted from 01-Hello-World notes to inspect queue telemetry. During a devnet incident, analysts noticed swapped positional arguments {0}/{1} alongside {:x} hex specifiers dumping raw internal values into shared logs.",
+      id: "Di SolVault CLI versi beta, seorang engineer meninggalkan log diagnostik dari catatan 01-Hello-World untuk memantau antrean transaksi. Saat insiden devnet terjadi, analis sadar positional specifier {0}/{1} tertukar sehingga nama signer dan relayer terbalik di log, sementara format {:?} mencetak nilai nonce internal mentah ke log validator publik.",
+      en: "Inside SolVault CLI beta, an engineer left diagnostic logging adapted from 01-Hello-World notes to monitor queue telemetry. During a devnet incident, analysts noticed swapped positional arguments {0}/{1} flipping signer and relayer names in public logs while {:?} dumped raw internal nonce data.",
     },
     learningMaterial: {
-      concept: {
-        id: "Dalam modul 01-Hello-World, Rust memisahkan Display ({}) dari Debug ({:?}) dan menyediakan positional/named placeholder ({0}, {number:0>5}) serta base formatter ({:b}, {:o}, {:x}). Struct custom seperti SignerSeed(u64) tidak otomatis bisa dicetak dengan {} tanpa trait Display.",
-        en: "In module 01-Hello-World, Rust distinguishes Display ({}) from Debug ({:?}) and supports positional or named formatting ({0}, {number:0>5}) plus base specifiers ({:b}, {:o}, {:x}). Custom wrappers like SignerSeed(u64) refuse {} formatting unless Display is explicitly implemented.",
+      overview: {
+        id: "Modul 01 (Hello World) membahas makro formatted print di Rust (println!, format!), cara menyusun placeholder berindeks dan bernama, format basis bilangan (biner, oktal, heksadesimal), alignment padding, serta perbedaan mendasar antara trait Display ({}) dan Debug ({:?}).",
+        en: "Module 01 (Hello World) covers Rust formatted printing macros (println!, format!), positional and named placeholders, numeric radix specifiers (binary, octal, hexadecimal), width alignment padding, and the key boundary between Display ({}) and Debug ({:?}).",
       },
-      auditLens: {
-        id: "Pada smart contract Solana, makro msg! bekerja mirip println!. Membungkus kunci rahasia atau internal nonce dengan #[derive(Debug)] lalu mencetaknya dengan {:?} atau {:x} bisa membocorkan metadata ke validator log. Sebaliknya, argumen posisi yang tertukar memalsukan status audit.",
-        en: "In Solana programs, msg! mirrors Rust formatting rules. Deriving Debug on sensitive structs and logging them with {:?} or {:x} leaks internal metadata to validator logs, while mismatched positional arguments mislead off-chain monitors.",
+      sections: [
+        {
+          title: {
+            id: "1. Positional Arguments ({0}, {1}) & Named Arguments",
+            en: "1. Positional ({0}, {1}) & Named Formatting Arguments",
+          },
+          body: {
+            id: "Selain placeholder berurutan {}, println! mendukung indeks posisi seperti {0} dan {1} maupun argumen bernama seperti {subject} {verb} {object}. Kompilator memvalidasi jumlah argumen pada waktu kompilasi, namun tertukarnya posisi {0} vs {1} tetap valid secara sintaks dan bisa menukar makna log.",
+            en: "Beyond sequential {} placeholders, println! accepts explicit positional slots such as {0} and {1} plus named fields like {subject} {verb} {object}. The compiler validates argument counts at compile time, yet swapping {0} and {1} compiles cleanly while silently inverting log semantics.",
+          },
+          code: `println!("{0}, this is {1}. {1}, this is {0}", "Alice", "Bob");
+println!("{subject} {verb}", subject="auditor", verb="verifies");`,
+        },
+        {
+          title: {
+            id: "2. Format Basis Bilangan (:b, :o, :x) & Width Padding",
+            en: "2. Numeric Base Specifiers (:b, :o, :x) & Width Alignment",
+          },
+          body: {
+            id: "Angka yang sama dapat diformat menjadi desimal {}, biner {:b}, oktal {:o}, maupun heksadesimal {:x}. Rust juga menyediakan padding presisi kanan/kiri seperti {number:0>5} (hasil 00001) hingga lebar dinamis {number:0>width$}.",
+            en: "A single numeric value can be rendered in decimal {}, binary {:b}, octal {:o}, or hexadecimal {:x}. Rust also supports directional padding like {number:0>5} (yielding 00001) and dynamic widths via {number:0>width$}.",
+          },
+          code: `println!("Base 2: {:b} | Hex: {:x}", 99999, 99999);
+println!("Padded: {number:0>width$}", number=42, width=5); // 00042`,
+        },
+        {
+          title: {
+            id: "3. Display ({}) vs Debug ({:?}) pada Struct Kustom",
+            en: "3. Display ({}) vs Debug ({:?}) on Custom Structs",
+          },
+          body: {
+            id: "Struct kustom seperti struct Structure(i32); akan ditolak kompilator jika dicetak memakai {}. Anda wajib memilih salah satu: mengimplementasikan trait std::fmt::Display secara eksplisit (mengontrol output publik yang aman), atau menempelkan #[derive(Debug)] dan mencetaknya dengan {:?}.",
+            en: "Custom structs such as struct Structure(i32); fail to compile with {}. You must explicitly implement std::fmt::Display to control public formatting, or attach #[derive(Debug)] and print via {:?}.",
+          },
+          code: `#[allow(dead_code)]
+#[derive(Debug)]
+struct TelemetryTag(u32); // Tidak bisa memakai {}, harus {:?}`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Risiko Makro Log msg! & Derive Debug di Validator Publik",
+            en: "Public Validator Log Exposure via msg! and Debug Derives",
+          },
+          detail: {
+            id: "Pada program Solana, makro msg! bekerja memakai mesin format yang sama dengan println!. Menempelkan #[derive(Debug)] pada struct yang menyimpan nonce internal atau field sensitif lalu mencetaknya via {:?} membuat seluruh nilai internal terbaca di block explorer. Implementasikan std::fmt::Debug/Display manual dengan redaksi.",
+            en: "In Solana programs, msg! uses the same formatting machinery as println!. Adding #[derive(Debug)] onto structs holding internal nonces or secret seeds and printing them with {:?} exposes internal state in validator logs. Implement masked Display/Debug manually.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Periksa urutan indeks {0}, {1} agar signer dan delegate tidak tertukar.",
+          "Pisahkan representasi Display publik yang ter-redaksi dari internal Debug.",
+          "Uji assert di fn main() untuk memastikan data sensitif tidak tercetak ke output log.",
+        ],
+        en: [
+          "Verify {0}, {1} positional slots so signer and delegate identifiers never invert.",
+          "Separate public Display formatting with redaction from raw internal Debug output.",
+          "Verify assertions inside main() confirm sensitive values never appear in emitted logs.",
+        ],
       },
     },
     localCommand: "rustc challenge_01.rs -o challenge_01 && ./challenge_01",
@@ -353,17 +436,86 @@ fn format_audit_event(signer: &str, delegate: &str, epoch: u64, amount: u64, non
       en: "Audit primitive integer arithmetic and slice indexing array[i] vs .get(i) to stop release-build balance wrapping and out-of-bounds node panics.",
     },
     story: {
-      id: "KuroBank Devnet menyimpan tarif fee tiap tier dalam array [u64; 4] seperti latihan 02-Primitives/array.rs dan mencatat saldo cadangan di variabel u64. Ketika user mengirim indeks tier terlalu besar atau penarikan melampaui saldo, versi release berperilaku liar.",
-      en: "KuroBank Devnet keeps fee schedules inside a fixed [u64; 4] slice modeled after 02-Primitives/array.rs and stores pool reserves in a scalar u64. When callers submit an out-of-range tier index or over-withdraw, release builds either panic or wrap.",
+      id: "KuroBank Devnet menyimpan daftar tarif fee tiap tier dalam array tetap [u64; 4] seperti latihan 02-Primitives/array.rs dan mencatat saldo pool di tipe primitif u64. Ketika user mengirim indeks tier di luar batas array atau menarik lebih dari saldo tersedia, build rilis rentan mengalami node panic maupun silent wraparound.",
+      en: "KuroBank Devnet keeps fee schedules inside a fixed [u64; 4] slice modeled after 02-Primitives/array.rs and stores pool reserves in a scalar u64. When callers submit an out-of-range tier index or over-withdraw, release builds risk panics or silent integer wrapping.",
     },
     learningMaterial: {
-      concept: {
-        id: "Dari catatan 02-Primitives, Rust mengunci tipe primitif sejak inisialisasi atau inferensi berikutnya (5i32, 4294967296i64). Pada array/slice, akses langsung tier_fees[idx] memicu panic jika idx >= len(), sedangkan tier_fees.get(idx) mengembalikan Option<&u64> secara aman.",
-        en: "From 02-Primitives notes, Rust locks scalar types at annotation or first concrete inference (5i32, 4294967296i64). Direct indexing tier_fees[idx] panics when idx >= len(), whereas tier_fees.get(idx) safely returns Option<&u64>.",
+      overview: {
+        id: "Modul 02 (Primitives) merinci dua kelompok tipe bawaan Rust: Scalar Types (integer bertanda ukuran bit eksplisit i8-i128 / u8-u128 / isize / usize, float, bool, char 4 byte, dan unit type ()) serta Compound Types (Tuples heterogen dan Arrays / Slices homogen).",
+        en: "Module 02 (Primitives) details Rust's built-in type groups: Scalar Types (bit-sized integers i8-i128 / u8-u128 / isize / usize, floats, bool, 4-byte Unicode char, unit type ()) and Compound Types (heterogeneous Tuples and fixed-length Arrays / Slices).",
       },
-      auditLens: {
-        id: "Saat dikompilasi dengan profil release (standar kontrak Solana BPF/SBF), overflow/underflow operator - atau + tidak panic melainkan wrap (0u64 - 1 = u64::MAX). Sementara panic dari slice out-of-bounds bisa memblokir transaksi legitimate (DoS).",
-        en: "Under release compilation (default for Solana BPF/SBF builds), bare + and - operators wrap silently instead of panicking (turning underflow into huge balances), while unguarded slice indexing exposes instruction handlers to denial-of-service panics.",
+      sections: [
+        {
+          title: {
+            id: "1. Skalar Integer, u64/u128 Web3 & Larangan Float",
+            en: "1. Integer Bit Widths, Web3 u64/u128 & Float Ban",
+          },
+          body: {
+            id: "Integer default di Rust adalah i32. Di Solana, saldo lamports dan token memakai u64 sedangkan kalkulasi presisi tinggi DeFi memakai u128 (mencegah overflow sementara), dan usize/isize berukuran 8 byte pada arsitektur Solana BPF/SBF 64-bit. Tipe pecahan f32/f64 (IEEE 754) dilarang untuk pencatatan saldo karena risiko ketidakkonsistenan antar validator.",
+            en: "Rust defaults integer literals to i32. On Solana, lamports and token balances use u64, intermediate DeFi math uses u128 to avoid overflow, and usize/isize measure 8 bytes on 64-bit Solana BPF/SBF. Floating point f32/f64 (IEEE 754) is avoided for balances to guarantee validator determinism.",
+          },
+          code: `let lamports: u64 = 1_000_000_000;
+let hi_precision: u128 = (lamports as u128) * 10_000;`,
+        },
+        {
+          title: {
+            id: "2. Type Inference Lock-In & Aturan Mutability",
+            en: "2. Deferred Type Inference & Mutability Constraints",
+          },
+          body: {
+            id: "Kompilator dapat menyimpulkan tipe dari penggunaan di baris berikutnya (misalnya 4294967296i64 mengunci variabel menjadi i64). Namun aturan mutability ketat: mut mengizinkan nilai berubah, TIDAK pernah mengizinkan tipe berubah (mengubah i32 menjadi bool ditolak kecuali memakai shadowing).",
+            en: "Rust can infer variable types from subsequent lines (e.g., assigning 4294967296i64 locks the binding as i64). However, mutability only changes the value, NEVER the type: changing i32 into bool fails unless you rebind via shadowing.",
+          },
+          code: `let mut inferred = 12;
+inferred = 4294967296i64; // Mengunci tipe menjadi i64
+// inferred = true;       // Compile Error!`,
+        },
+        {
+          title: {
+            id: "3. Tuples vs Stack Arrays [T; N] & Safe Slices .get()",
+            en: "3. Tuples vs Stack Arrays [T; N] & Safe Slice Indexing",
+          },
+          body: {
+            id: "Tuple menggabungkan tipe berbeda dan dapat dipecah lewat destructuring. Array [u8; 10] menyimpan elemen sejenis berurutan di stack; meminjam sebagian elemen (&array[2..5]) menghasilkan slice fat-pointer (alamat + panjang). Sesuai catatan array.rs: indexing array[100] memicu panic fatal, sedangkan array.get(100) mengembalikan Option None secara aman.",
+            en: "Tuples bundle mixed types cleanly, while arrays [u8; 10] store uniform contiguous elements on the stack; borrowing a range (&array[2..5]) creates a fat-pointer slice (pointer + length). Per your array.rs notes, array[100] triggers a fatal panic, whereas array.get(100) safely yields Option::None.",
+          },
+          code: `let tiers: [u64; 4] = [10, 25, 50, 100];
+let safe_lookup: Option<&u64> = tiers.get(99); // None, tidak panic!`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Silent Wraparound di Release Mode vs Checked Math",
+            en: "Release-Mode Silent Wraparound vs Checked Math",
+          },
+          detail: {
+            id: "Pada debug build, integer overflow/underflow akan panic. Sebaliknya, pada release build (standar kompilasi kontrak Solana BPF/SBF), operator + atau - melakukan silent wrap (0u64 - 1 = u64::MAX). Selalu audit semua mutasi saldo agar memakai checked_add, checked_sub, checked_mul, atau checked_div.",
+            en: "In debug builds, arithmetic overflow panics, whereas in release builds (default for Solana BPF/SBF contracts), bare + and - operators wrap silently (turning 0u64 - 1 into u64::MAX). Always enforce checked_add, checked_sub, checked_mul, or checked_div.",
+          },
+        },
+        {
+          title: {
+            id: "Strict Type Safety (Anti Implicit Coercion) & Slice DoS",
+            en: "Strict Type Safety & Out-of-Bounds Slice DoS",
+          },
+          detail: {
+            id: "Rust menolak keras konversi implisit (u8 + u32 atau bool sebagai 1/0 seperti di C/JS), mengeliminasi kelas bug type confusion. Selain itu, indeks user yang langsung dimasukkan ke slice[idx] memberi celah Denial of Service (transaction panic); wajib ganti dengan slice.get(idx).ok_or(...)?.",
+            en: "Rust forbids implicit coercions (mixing u8 + u32 or treating booleans as numbers), preventing language-level type confusion. However, user-supplied indices passed directly into slice[idx] cause instruction panics (DoS); replace with slice.get(idx).ok_or(...)?.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Ganti seluruh array[idx] dari input user menjadi .get(idx).copied().ok_or(...)?.",
+          "Ganti penjumlahan fee dan pengurangan saldo dari +/- biasa menjadi checked_add / checked_sub.",
+          "Pastikan over-withdrawal ditolak secara eksplisit dengan Err, bukan underflow.",
+        ],
+        en: [
+          "Replace untrusted array[idx] reads with .get(idx).copied().ok_or(...)?.",
+          "Use checked_add and checked_sub instead of bare arithmetic on fee/balance fields.",
+          "Verify over-withdrawal returns an explicit Err instead of wrapping.",
+        ],
       },
     },
     localCommand: "rustc challenge_02.rs -o challenge_02 && ./challenge_02",
@@ -444,17 +596,86 @@ fn main() {
       en: "Enforce AccountData structs, AccountState enums, and const MAX_FEE invariants so Frozen or Closed custody accounts cannot mutate balances.",
     },
     story: {
-      id: "Terinspirasi langsung dari file custom_types_intro.rs milikmu (AccountData, AccountState::Frozen, MAX_FEE = 500), protokol Epoch Custody mengelola akun penyimpanan. Tim dev menambahkan fungsi pencairan darurat tetapi lupa memblokir varian Frozen dan mengabaikan batas konstan MAX_FEE.",
-      en: "Directly inspired by your custom_types_intro.rs study file (AccountData, AccountState::Frozen, MAX_FEE = 500), Epoch Custody tracks vault states via custom types. A hotfix added an emergency withdrawal helper but skipped enforcing the Frozen guard and MAX_FEE ceiling.",
+      id: "Terinspirasi langsung dari file custom_types_intro.rs milikmu (AccountData, AccountState::Frozen, MAX_FEE = 500), protokol Epoch Custody mengelola akun penyimpanan aset. Tim dev merilis patch pencairan darurat tetapi lalai memeriksa varian enum AccountState sebelum mutasi saldo dan membiarkan parameter fee melampaui konstanta MAX_FEE.",
+      en: "Directly inspired by your custom_types_intro.rs file (AccountData, AccountState::Frozen, MAX_FEE = 500), Epoch Custody manages custody vaults. A hotfix emergency withdrawal function skipped validating AccountState before mutating balances and ignored the compile-time MAX_FEE limit.",
     },
     learningMaterial: {
-      concept: {
-        id: "Modul 03-Custom-Types memadukan struct untuk membungkus field terkait (owner, balance), enum untuk memodelkan status yang saling eksklusif (Active, Frozen(String), Closed), serta const (MAX_FEE: u64 = 500) yang nilainya tetap dan di-inline pada waktu kompilasi.",
-        en: "Module 03-Custom-Types pairs structs to group related fields (owner, balance), enums to express mutually exclusive states (Active, Frozen(String), Closed), and compile-time const limits (MAX_FEE: u64 = 500).",
+      overview: {
+        id: "Modul 03 (Custom Types, salah satu dari 7 Modul Kritis Auditor!) membedah cara memodelkan entitas dunia nyata dan state akun on-chain menggunakan tiga pilar utama: struct (3 bentuk), enum kaya data sebagai state machine, serta pembedaan const dan static.",
+        en: "Module 03 (Custom Types, one of the 7 Critical Auditor Modules!) teaches how real-world entities and on-chain account state are modeled using three pillars: structs (3 forms), rich enums as state machines, and compile-time const vs fixed-address static.",
       },
-      auditLens: {
-        id: "Kesalahan umum dalam kontrak adalah mengganti enum state dengan sekumpulan boolean (is_frozen + is_closed) sehingga muncul kombinasi invalid, atau memperbolehkan penarikan sebelum memeriksa varian enum secara ketat. Konstanta batas fee mencegah parameter admin disetel di luar toleransi.",
-        en: "Contracts frequently go wrong when independent booleans replace an enum state machine (allowing contradictory flags) or when withdrawals skip matching the enum state first. Compile-time constants anchor protocol-wide fee ceilings.",
+      sections: [
+        {
+          title: {
+            id: "1. Tiga Bentuk Structures (Classic, Tuple/Newtype, Unit)",
+            en: "1. Three Forms of Structs (Classic, Tuple/Newtype, Unit)",
+          },
+          body: {
+            id: "Rust mendukung Classic C-style Struct (struct AccountData { owner: String, balance: u64 }), Tuple Struct (struct Lamports(u64); yang menjadi dasar Newtype Pattern untuk mengisolasi jenis data), serta Unit Struct tanpa field (struct AdminRole;) untuk marker type atau trait implementation.",
+            en: "Rust offers Classic C-style Structs (struct AccountData { owner: String, balance: u64 }), Tuple Structs (struct Lamports(u64); forming the Newtype safety pattern), and fieldless Unit Structs (struct AdminRole;) used as type markers.",
+          },
+          code: `struct AccountData { owner: String, balance: u64 }
+struct Lamports(u64); // Newtype safety
+struct AdminRole;     // Unit marker struct`,
+        },
+        {
+          title: {
+            id: "2. Rich Enums & 3 Cara Mencetak Custom Types",
+            en: "2. Rich Enumerations & Printing Custom Types",
+          },
+          body: {
+            id: "Berbeda dari enum C/Java, tiap varian enum Rust bisa menyimpan data terpisah: unit-like (Active), tuple-like (Frozen(String)), struct-like (Swap { min_out: u64 }), maupun rekursif via Box<T>. Untuk mencetak custom type secara valid: (1) #[derive(Debug)] + {:?}/{:#?}, (2) akses field individual via titik (.), atau (3) ekstrak muatan varian memakai match.",
+            en: "Unlike C/Java enums, Rust enum variants can embed arbitrary payloads: unit-like (Active), tuple-like (Frozen(String)), struct-like (Swap { min_out: u64 }), or recursive Box<T> nodes. Custom types can be inspected via #[derive(Debug)] ({:?}/{:#?}), dot-field printing, or match extraction.",
+          },
+          code: `#[derive(Debug)]
+enum AccountState { Active, Frozen(String), Closed }
+// Ekstrak alasan freeze memakai match status { AccountState::Frozen(r) => ... }`,
+        },
+        {
+          title: {
+            id: "3. Compile-Time const vs Fixed-Address static",
+            en: "3. Compile-Time const vs Fixed-Address static",
+          },
+          body: {
+            id: "const MAX_FEE: u64 = 500 selalu tetap dan langsung di-inline ke bytecode tiap kali dirujuk pada saat kompilasi. Sebaliknya, static menyimpan satu alamat memori permanen sepanjang umur program ('static lifetime), dan melakukan mutasi pada static mut wajib dibungkus unsafe karena rawan race condition.",
+            en: "const MAX_FEE: u64 = 500 is immutable and directly inlined into bytecode at compile time. Conversely, static allocates one fixed memory address across program lifetime ('static), and mutating static mut requires unsafe due to data-race hazards.",
+          },
+          code: `const MAX_FEE: u64 = 500; // Inlined konstan di compile-time`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Type Cosplay / Discriminator Confusion & State Machine Bypass",
+            en: "Type Cosplay / Discriminator Confusion & State Machine Bypass",
+          },
+          detail: {
+            id: "Di Solana Native, akun adalah raw &[u8]; struct UserAccount dan AdminConfig yang berukuran mirip bisa dipalsukan bila tanpa 8-byte discriminator unik (otomatis via #[account] di Anchor). Selain itu, mengganti enum AccountState dengan boolean ganda rawan desync, atau lupa memblokir status Frozen/Closed sebelum transfer saldo.",
+            en: "In native Solana programs, accounts arrive as raw byte slices; structurally similar structs like UserAccount vs AdminConfig allow Type Cosplay attacks without an 8-byte unique discriminator (handled automatically by Anchor #[account]). Never forget matching Frozen/Closed enum variants before mutating balances.",
+          },
+        },
+        {
+          title: {
+            id: "Memory Alignment Padding & Biaya Rent Exemption",
+            en: "Struct Memory Alignment Padding & Rent Waste",
+          },
+          detail: {
+            id: "Urutan field struct yang tidak dirapikan menimbulkan byte padding tersembunyi di memori, membuat ukuran akun membengkak sehingga pengguna membayar biaya Solana rent exemption lebih tinggi.",
+            en: "Poorly ordered struct fields introduce compiler alignment padding bytes, inflating serialized account sizes and increasing Solana rent-exemption lamport costs.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Pastikan audited_withdraw memeriksa AccountState secara ketat dan hanya meloloskan AccountState::Active.",
+          "Tolak fee jika melewati konstanta kompilasi const MAX_FEE.",
+          "Pastikan varian AccountState::Frozen dan Closed diuji eksplisit di main() agar bebas dead-code warning.",
+        ],
+        en: [
+          "Verify audited_withdraw matches AccountState strictly and permits only AccountState::Active.",
+          "Reject any fee exceeding compile-time constant MAX_FEE.",
+          "Assert AccountState::Frozen and Closed cases explicitly in main().",
+        ],
       },
     },
     localCommand: "rustc challenge_03.rs -o challenge_03 && ./challenge_03",
@@ -556,17 +777,98 @@ fn close_account(account: &mut AccountData) -> Result<u64, &'static str> {
       en: "Catch inner-scope variable shadowing bugs that silently discard limit updates, and apply binding freezing (let x = x;) around critical checks.",
     },
     story: {
-      id: "Mengambil ide dari catatan 04-Variable-Bindings (block_height di blok dalam) dan freezing.rs (_mutable_integer = _mutable_integer), BridgeGuard menghitung batas kuota harian di dalam blok verifikasi. Akibat satu keyword let ekstra, pembaruan kuota hanya hidup di blok lokal dan saldo terluar tidak berubah.",
-      en: "Inspired by 04-Variable-Bindings (inner-block block_height shadowing) and freezing.rs, BridgeGuard tracks remaining daily quota inside a validation block. One accidental let keyword shadows the mutable binding locally while leaving the outer quota untouched.",
+      id: "Mengambil inspirasi langsung dari catatan 04-Variable-Bindings (shadowing block_height di dalam blok {}) dan freezing.rs (_mutable_integer = _mutable_integer), BridgeGuard menghitung sisa kuota harian di dalam blok validasi. Akibat tambahan satu keyword let di blok dalam, pengurangan kuota hanya terjadi pada variabel bayangan dan kuota asli di luar blok tetap utuh.",
+      en: "Inspired directly by 04-Variable-Bindings (inner-block block_height shadowing) and freezing.rs, BridgeGuard updates daily withdrawal quotas inside a nested block. One unintended let keyword shadows the mutable variable locally, leaving the authoritative outer quota untouched.",
     },
     learningMaterial: {
-      concept: {
-        id: "Di Rust, deklarasi ulang dengan let di dalam scope {} membuat binding baru (shadowing) tanpa memodifikasi variabel luar, berbeda dengan assignment langsung (var = ...). Pola freezing (let x = x; di blok dalam) membuat data mutable sementara terkunci immutable di bagian kritis.",
-        en: "In Rust, re-declaring with let inside {} creates a distinct shadowed binding without touching the outer variable, whereas direct assignment mutates it. Freezing (let x = x; in an inner block) intentionally renders a mutable binding read-only during critical logic.",
+      overview: {
+        id: "Modul 04 (Variable Bindings) menjelaskan filosofi Immutability by Default di Rust serta 4 pilar pengikatan variabel: Mutability (mut), Scope & Shadowing, Declare First (anti-uninitialized memory), dan Freezing untuk membekukan mutabilitas sementara.",
+        en: "Module 04 (Variable Bindings) explores Rust's Immutability by Default philosophy across four pillars: explicit Mutability (mut), Scope & Shadowing lifetimes, Declare First initialization safety, and temporary immutability via Freezing.",
       },
-      auditLens: {
-        id: "Shadowing tidak disengaja di handler multi-blok sangat berbahaya: pengecekan lulus pada variabel lokal baru sementara variabel otoritatif di luar tetap menyimpan nilai lama (misalnya kuota harian tidak pernah berkurang!). Sebaliknya, freezing berguna untuk memastikan validator tidak memodifikasi threshold di tengah audit.",
-        en: "Unintentional shadowing inside nested blocks is a subtle audit bug: checks mutate or validate a transient inner binding while the outer authoritative quota never decrements. Conversely, deliberate freezing prevents critical limits from being altered mid-check.",
+      sections: [
+        {
+          title: {
+            id: "1. Immutability by Default vs Kata Kunci mut",
+            en: "1. Immutability by Default vs Explicit mut",
+          },
+          body: {
+            id: "Secara default, pengikatan let x = 100; terkunci read-only. Re-assignment hanya diizinkan bila mut ditambahkan secara eksplisit saat deklarasi (Prinsip Least Privilege agar state global tidak berubah tanpa sengaja).",
+            en: "By default, let x = 100; is strictly read-only. Re-assignment requires explicit mut at declaration time, enforcing the Least Privilege principle across state variables.",
+          },
+          code: `let network_time = "Solana Mainnet"; // Immutable
+let mut block_height: u32 = 250_000_000;
+block_height = 250_000_001;`,
+        },
+        {
+          title: {
+            id: "2. Block Scope {} & Type-Changing Shadowing",
+            en: "2. Block Scope {} & Variable Shadowing",
+          },
+          body: {
+            id: "Blok kurung kurawal {} menciptakan scope Stack baru. Menulis let block_height = ...; di dalam blok membuat variabel lokal baru yang menutupi variabel luar sementara waktu (dan bahkan boleh berganti tipe data), lalu musnah begitu blok berakhir.",
+            en: "Braces {} introduce an isolated Stack scope. Re-declaring let block_height = ...; inside the block creates a separate binding (even allowing type changes) that vanishes once the block closes.",
+          },
+          code: `{
+    let block_height = "Target Block Reached!"; // Shadows outer u32
+} // Inner binding dropped; outer u32 remains intact`,
+        },
+        {
+          title: {
+            id: "3. Declare First & Anti-Garbage Protection",
+            en: "3. Declare First & Uninitialized Memory Guard",
+          },
+          body: {
+            id: "Rust mengizinkan let result; dideklarasikan dahulu sebelum diberi nilai di blok bawah. Berbeda dari C/C++ (int x; berisi data memori sampah yang bisa membocorkan key), kompilator Rust menolak 100% pembacaan variabel yang belum pasti terinisialisasi.",
+            en: "Rust lets you declare let result; before initializing it later. Unlike C/C++ where uninitialized variables expose stale stack garbage memory, the Rust compiler forbids reading any uninitialized binding at compile time.",
+          },
+          code: `let result;
+{ result = 10 + 20; }
+println!("Terjamin aman dibaca: {}", result);`,
+        },
+        {
+          title: {
+            id: "4. Freezing (let x = x; di Scope Lokal)",
+            en: "4. Temporary Freezing via Local Shadowing",
+          },
+          body: {
+            id: "Dengan menulis let data = data; (tanpa mut) di dalam blok {}, data mutable dibekukan menjadi immutable sementara selama blok tersebut berjalan. Begitu keluar blok, variabel luar kembali mutable.",
+            en: "Writing let data = data; (without mut) inside an inner block freezes a mutable binding as read-only throughout that scope while keeping mutability outside.",
+          },
+          code: `let mut quota = 1000;
+{
+    let quota = quota; // Frozen di blok validasi ini!
+    // quota = 0;      // Ditolak compiler
+}`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Shadowing Authorization Bypass (The Masking Bug)",
+            en: "Shadowing Authorization Bypass (The Masking Bug)",
+          },
+          detail: {
+            id: "Dalam handler Anchor/Solana, menaruh keyword let tidak sengaja di cabang if (misal let is_authorized = true;) hanya mengubah variabel sementara di dalam cabang, sementara is_authorized di luar tetap bernilai lama! Akibatnya pengecekan otorisasi atau pembaruan kuota bisa gagal diperbarui.",
+            en: "Inside Solana/Anchor instruction handlers, writing an accidental let inside an if branch updates only an ephemeral inner binding while the authoritative outer flag or quota stays unchanged.",
+          },
+          code: `let mut authorized = false;
+if condition {
+    let authorized = true; // BUG: Variable shadowing menutupi niat mutasi!
+}
+require!(authorized, ErrCode::Unauthorized); // Selalu gagal / stale!`,
+        },
+      ],
+      checklist: {
+        id: [
+          "Bandingkan buggy_quota_update (shadowing dengan let) vs audited_quota_update (mutasi outer + freezing).",
+          "Jangan pernah memberi mut pada binding yang tidak perlu diubah.",
+          "Gunakan pola let snapshot = snapshot; sebelum blok assertion kritikal.",
+        ],
+        en: [
+          "Compare buggy_quota_update (inner let shadow) against audited_quota_update.",
+          "Avoid adding mut unless state mutation is strictly intentional.",
+          "Apply let snapshot = snapshot; to freeze critical values inside verification blocks.",
+        ],
       },
     },
     localCommand: "rustc challenge_04.rs -o challenge_04 && ./challenge_04",
@@ -646,13 +948,84 @@ fn verify_and_commit(limit: &mut u64, debit: u64) -> Result<(), &'static str> {
       en: "Matching your experiments in 05-Types/types_intro.rs (1000_u32 cast with as u8 yielding 232 modulo 2^8, plus type MicroLamports = u64), FeeRouter narrows fee tiers via as and mixes raw u64 aliases across compute-budget functions.",
     },
     learningMaterial: {
-      concept: {
-        id: "Operator as di Rust tidak pernah gagal saat runtime: bila nilai melampaui kapasitas tipe tujuan, bit atas dipotong begitu saja (1000 mod 256 = 232). Sementara type Alias = u64 hanyalah nama panggilan; compiler tetap menganggapnya u64 biasa.",
-        en: "Rust's as operator never returns an error on overflow: excess high bits are silently dropped (1000 mod 256 = 232). Meanwhile, type MicroLamports = u64 is strictly a compiler alias and offers zero protection against passing Lamports where MicroLamports are expected.",
+      overview: {
+        id: "Modul 05 (Types, salah satu dari 7 Modul Kritis Auditor!) membedah prinsip Statically & Strongly Typed di Rust tanpa konversi implisit melalui 4 sub-topik: Explicit Casting (as), Numeric Literals & size_of_val, Type Inference pada koleksi seperti Vec::new(), dan Type Aliasing (type).",
+        en: "Module 05 (Types, one of the 7 Critical Auditor Modules!) covers Rust's Statically & Strongly Typed design with zero implicit coercion across four pillars: Explicit Casting (as), Numeric Literals & size_of_val, Collection Inference (Vec::new), and Type Aliasing (type).",
       },
-      auditLens: {
-        id: "Dalam audit smart contract, amount as u32 atau fee as u8 adalah temuan High-Severity klasik karena angka besar dapat menyusut menjadi biaya mendekati nol. Gunakan u8::try_from(...) untuk konversi aman dan newtype wrapper struct MicroLamports(u64) untuk memisahkan satuan ekonomi.",
-        en: "In smart contract audits, narrowing as casts (amount as u32, bps as u8) are classic high-severity bugs because large fees truncate toward zero. Prefer TryFrom conversions and distinct newtype structs over bare type aliases.",
+      sections: [
+        {
+          title: {
+            id: "1. Explicit Casting (as) & Silent Bitwise Truncation",
+            en: "1. Explicit Casting (as) & Silent Bitwise Truncation",
+          },
+          body: {
+            id: "Operator as tidak pernah gagal saat runtime. Saat angka besar dipaksa masuk ke tipe integer lebih sempit, bit atas dipotong diam-diam (modulo 2^N): 1000_u32 as u8 menjadi 232 (karena 1000 mod 256 = 232). Pada float ke integer, nilai melebihi kapasitas akan tersaturasi (300.0_f32 as u8 -> 255) dan NaN menjadi 0.",
+            en: "The as operator never fails at runtime. Casting a wider integer into a narrower one silently discards high bits modulo 2^N: 1000_u32 as u8 yields 232 (1000 mod 256). Float-to-int casts saturate out-of-range values (300.0_f32 as u8 -> 255) and turn NaN into 0.",
+          },
+          code: `let big_number: u32 = 1000;
+let truncated = big_number as u8; // 232 (silent bit truncation!)`,
+        },
+        {
+          title: {
+            id: "2. Literals, Suffix & Ukuran Fisik Memori (size_of_val)",
+            en: "2. Literals, Type Suffixes & std::mem::size_of_val",
+          },
+          body: {
+            id: "Literal tanpa anotasi default ke i32 dan f64, atau dikunci langsung lewat suffix seperti 1u8, 2u32, 3.14f32. Fungsi std::mem::size_of_val(&x) mengukur ukuran fisik variabel dalam byte di memori.",
+            en: "Unannotated numeric literals default to i32 or f64, or carry explicit suffixes like 1u8, 2u32, 3.14f32. std::mem::size_of_val(&x) inspects exact byte footprint in memory.",
+          },
+          code: `let fee_rate = 250u64;
+println!("Size: {} bytes", std::mem::size_of_val(&fee_rate)); // 8 bytes`,
+        },
+        {
+          title: {
+            id: "3. Type Inference Koleksi Dinamis (Vec::new)",
+            en: "3. Deferred Type Inference on Collections",
+          },
+          body: {
+            id: "Saat menulis let mut vec = Vec::new();, kompilator menangguhkan penentuan tipe elemen sampai operasi pertama (vec.push(5u32)) yang mengunci tipe koleksi secara permanen menjadi Vec<u32>.",
+            en: "Declaring let mut vec = Vec::new(); defers element type resolution until the first concrete usage (e.g., vec.push(5u32)), which permanently locks the type as Vec<u32>.",
+          },
+          code: `let elem = 5u32;
+let mut numbers = Vec::new();
+numbers.push(elem); // Compiler mengunci numbers: Vec<u32>`,
+        },
+        {
+          title: {
+            id: "4. Type Alias (type MicroLamports = u64) BUKAN Newtype Safety",
+            en: "4. Type Aliases (type Alias = u64) vs Newtype Safety",
+          },
+          body: {
+            id: "Keyword type hanyalah sinonim sintaksis (wajib CamelCase). Kompilator menganggap type Lamports = u64 dan type Tokens = u64 identik dengan u64 sehingga tidak menghalangi pencampuran keduanya. Untuk keamanan unit ekonomi hakiki, bungkus dengan tuple struct Newtype.",
+            en: "Type aliases create syntactic synonyms only (CamelCase convention). The compiler treats type Lamports = u64 and type Tokens = u64 identically, permitting accidental mixing. Use tuple-struct Newtypes for compile-time denomination safety.",
+          },
+          code: `type WeakAlias = u64;          // Sama saja dengan u64 mentah
+struct MicroLamports(u64);     // Newtype: anti tertukar Lamports!`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Celah Integer Truncation Bernilai Jutaan Dolar (as u32 / as u8)",
+            en: "High-Severity Integer Truncation via Narrowing `as` Casts",
+          },
+          detail: {
+            id: "Memperkecil u64 ke u32 dengan operator as (misal 4_294_967_297u64 as u32 -> 1) memotong bit atas sehingga setor dana raksasa atau fee protokol bisa menyusut menjadi nyaris nol. Aturan auditor: haramkan narrowing cast memakai as dan wajibkan u8::try_from / TryInto (Modul 06).",
+            en: "Casting u64 to u32 with as (e.g., 4_294_967_297u64 as u32 -> 1) silently truncates upper bits so huge fees or deposits collapse near zero. Ban narrowing as casts and require TryFrom/TryInto instead.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Amati mengapa legacy_tier_byte_bug mengembalikan 232 ketika menerima 1_000.",
+          "Gunakan Newtype struct MicroLamports(u64) bersama u8::try_from(...) untuk menolak overflow.",
+          "Pastikan konversi di luar batas > 255 gagal aman lewat Result Err.",
+        ],
+        en: [
+          "Observe why legacy_tier_byte_bug outputs 232 for input 1_000.",
+          "Combine Newtype struct MicroLamports(u64) with u8::try_from(...) to block silent truncation.",
+          "Confirm values > 255 return a clean Err.",
+        ],
       },
     },
     localCommand: "rustc challenge_05.rs -o challenge_05 && ./challenge_05",
@@ -714,17 +1087,78 @@ pub fn micro_to_tier_u8(val: MicroLamports) -> Result<u8, &'static str> {
       en: "Enforce TryFrom/TryInto when decoding untrusted inputs into constrained domain types rather than infallible From defaults.",
     },
     story: {
-      id: "Terinspirasi latihanmu di 06-Conversion/try_from_try_into.rs (struct EvenNumber dan TryFrom<i32>), Program Dispatch menerima ukuran lot order dan tag instruksi dari calldata klien. Handler lama memakai konversi diam-diam sehingga nilai ganjil atau negatif berubah jadi instruksi sah.",
-      en: "Rooted in your 06-Conversion/try_from_try_into.rs practice (struct EvenNumber implementing TryFrom<i32>), Program Dispatch decodes client order sizes and tags from raw inputs. Older decoding helpers fell back to permissive defaults whenever invalid bytes arrived.",
+      id: "Terinspirasi latihanmu di 06-Conversion/try_from_try_into.rs (struct EvenNumber dan TryFrom<i32>), Program Dispatch menerima ukuran lot order dan tag instruksi dari calldata klien. Handler lama memakai konversi diam-diam sehingga nilai negatif, ganjil, atau melewati u32 bisa menyelinap masuk tanpa penolakan.",
+      en: "Rooted in your 06-Conversion/try_from_try_into.rs practice (struct EvenNumber implementing TryFrom<i32>), Program Dispatch decodes client order sizes from untrusted inputs. Older helpers coerced invalid numbers silently instead of enforcing strict fallible validation.",
     },
     learningMaterial: {
-      concept: {
-        id: "Trait From/Into hanya boleh diimplementasikan jika konversi PASTI valid untuk seluruh nilai input. Ketika ada prasyarat domain (misalnya angka genap, rentang non-nol, atau konversi u64 -> u32), Rust menyediakan TryFrom dan TryInto yang mengembalikan Result<Self, Self::Error>.",
-        en: "From/Into should only represent conversions guaranteed valid for every input. When domain invariants exist (such as even lot parity, non-zero bounds, or narrowing u64 to u32), TryFrom and TryInto enforce Result<Self, Self::Error> handling.",
+      overview: {
+        id: "Modul 06 (Conversion, salah satu dari 7 Modul Kritis Auditor!) menyediakan solusi idiomatik pengganti casting as lewat std::convert: (1) Infallible From & Into, (2) Fallible TryFrom & TryInto dengan Result, serta (3) Konversi Strings via Display/ToString dan FromStr (.parse::<T>()).",
+        en: "Module 06 (Conversion, one of the 7 Critical Auditor Modules!) replaces risky as casts with standard traits under std::convert: (1) Infallible From & Into, (2) Fallible TryFrom & TryInto returning Result, and (3) String conversions via Display/ToString and FromStr (.parse::<T>()).",
       },
-      auditLens: {
-        id: "Deserialisasi instruction tag atau payload klien pada smart contract merupakan batas kepercayaan (trust boundary). Jika konversi salah disulap menjadi nilai fallback lewat unwrap_or_default() atau From, penyerang bisa memicu cabang instruksi yang salah tanpa ditolak validator.",
-        en: "Instruction payload parsing sits directly on a contract trust boundary. Coercing malformed inputs into fallback defaults via permissive From or unwrap_or_default allows callers to enter unintended execution paths.",
+      sections: [
+        {
+          title: {
+            id: "1. Infallible Conversion: Trait From & Timbal Balik Into",
+            en: "1. Infallible Conversions via From & Reciprocal Into",
+          },
+          body: {
+            id: "From dan Into hanya boleh dipakai jika konversi dijamin 100% pasti berhasil untuk seluruh nilai input (contoh: Dollar ke Cent, atau u32 ke u64). Cukup implementasikan From<Source> for Target, maka Rust otomatis menyediakan Into gratis lewat blanket implementation.",
+            en: "From and Into apply strictly when every possible input converts without error (such as widening u32 to u64 or Dollar to Cent). Implementing From<Source> for Target automatically unlocks Into via Rust's blanket trait impl.",
+          },
+          code: `struct Cent(u32);
+struct Dollar(u32);
+impl From<Dollar> for Cent {
+    fn from(d: Dollar) -> Self { Cent(d.0 * 100) }
+}`,
+        },
+        {
+          title: {
+            id: "2. Fallible Conversion: Trait TryFrom & TryInto",
+            en: "2. Fallible Conversions via TryFrom & TryInto",
+          },
+          body: {
+            id: "Ketika ada syarat validasi (misal angka harus genap, non-nol, atau narrowing u64 -> u32), wajib gunakan TryFrom dan TryInto. Keduanya mewajibkan pendefinisian type Error dan mengembalikan Result<Self, Self::Error> sehingga kegagalan ditolak bersih.",
+            en: "Whenever domain constraints apply (even parity, positive bounds, or narrowing u64 to u32), implement TryFrom / TryInto with an explicit type Error returning Result<Self, Self::Error>.",
+          },
+          code: `use std::convert::TryFrom;
+let narrowed = u32::try_from(1_000u64); // Ok(1000)
+let too_big = u32::try_from(u64::MAX); // Err(...), aman!`,
+        },
+        {
+          title: {
+            id: "3. ToString / Display & Parsing String (.parse::<T>())",
+            en: "3. Formatting Strings & Parsing with .parse::<T>() Turbofish",
+          },
+          body: {
+            id: "Mengubah struct ke String dilakukan lewat trait fmt::Display (yang otomatis memberi .to_string()). Sebaliknya, membaca string menjadi angka dilakukan melalui trait FromStr lewat .parse() dan sintaks Turbofish ::<> seperti \"100\".parse::<u32>().",
+            en: "Implementing fmt::Display grants .to_string() automatically. Converting text back into strongly typed primitives uses FromStr via .parse() and Turbofish ::<> syntax such as \"100\".parse::<u32>().",
+          },
+          code: `let amount: Result<u64, _> = "2500".parse::<u64>();`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Jangan Memakai From + panic! (DoS) & Bahaya .parse().unwrap()",
+            en: "Never Panic Inside From (DoS) & Avoid .parse().unwrap()",
+          },
+          detail: {
+            id: "Ekosistem Rust mengasumsikan From tidak pernah gagal. Menaruh validasi input user di dalam From lalu memanggil panic! (atau memakai .parse::<u64>().unwrap() pada memo/parameter transaksi) membuka celah Denial of Service. Pada batas kepercayaan (calldata/RPC), wajib gunakan TryFrom atau match/.map_err(?).",
+            en: "Rust conventions guarantee From is infallible. Placing validation with panic! inside From (or calling .parse::<u64>().unwrap() on external strings) lets attackers trigger transaction DoS. Enforce TryFrom and graceful Result error propagation at all trust boundaries.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Telusuri bagaimana TryFrom<i64> for EvenBatchLot memvalidasi positif (> 0), batas u32::try_from, dan bilangan genap.",
+          "Pastikan seluruh test negatif (-4, 5, i64::MAX) ditolak dengan Err deskriptif.",
+          "Bandingkan dengan Defensive Reference untuk deserialisasi instruction tag + amount.",
+        ],
+        en: [
+          "Inspect how TryFrom<i64> for EvenBatchLot checks positivity, u32::try_from range, and even parity.",
+          "Verify invalid cases (-4, 5, i64::MAX) reject cleanly with descriptive Err variants.",
+          "Compare against Defensive Reference for instruction tag deserialization.",
+        ],
       },
     },
     localCommand: "rustc challenge_06.rs -o challenge_06 && ./challenge_06",
@@ -800,17 +1234,73 @@ impl TryFrom<(u8, u64)> for VaultInstruction {
       en: "Distinguish semicolon-terminated statements evaluating to unit () from tail expressions inside blocks so risk scores and guard checks are preserved.",
     },
     story: {
-      id: "Mengacu pada latihanmu di 07-Expressions/block_expressions.rs (let _luas_lingkaran = { ...; pi * r * 2 };), auditor TreasuryGate meninjau blok kalkulasi margin keamanan. Di cabang lain, statement yang diakhiri titik koma membungkam nilai balik blok menjadi () sehingga hasil pengecekan terbuang.",
-      en: "Echoing your 07-Expressions/block_expressions.rs practice (evaluating blocks without a trailing semicolon), TreasuryGate auditors inspect a compound collateral-ratio block. Nearby helper code accidentally adds a semicolon or drops a Result return value, silently yielding unit ().",
+      id: "Mengacu pada latihanmu di 07-Expressions/block_expressions.rs (let _luas_lingkaran = { ...; pi * r * 2 };), auditor TreasuryGate meninjau blok kalkulasi batas kolateral. Di helper lain, penambahan satu tanda titik koma di akhir blok menindas nilai balik ekspresi menjadi tipe unit () tanpa pesan error apa pun.",
+      en: "Echoing your 07-Expressions/block_expressions.rs practice (evaluating block tail expressions cleanly), TreasuryGate auditors inspect a compound collateral-cap block. Nearby helper code appended a stray semicolon inside a block, silently collapsing its return value into unit ().",
     },
     learningMaterial: {
-      concept: {
-        id: "Hampir semua blok {} di Rust adalah expression yang mengembalikan nilai baris terakhir TANPA titik koma (;). Begitu baris terakhir diberi titik koma, blok berubah menjadi statement dan nilainya otomatis menjadi unit ().",
-        en: "Nearly every {} block in Rust is an expression evaluating to its final item when the trailing semicolon is omitted. Appending a semicolon converts that final expression into a statement returning unit ().",
+      overview: {
+        id: "Modul 07 (Expressions) membahas sifat Expression-Oriented pada Rust. Hampir semua struktur di Rust, termasuk blok {} dan if/else, mengevaluasi nilai akhir yang dapat langsung di-assign kecuali bila ditekan oleh tanda titik koma (;) menjadi unit type ().",
+        en: "Module 07 (Expressions) teaches Rust's expression-oriented design: almost every construct including {} blocks and if/else evaluates to a value unless suppressed by a trailing semicolon (;) into the unit type ().",
       },
-      auditLens: {
-        id: "Dalam review kode audit, ekspresi seperti checked_sub(...) yang diakhiri titik koma tanpa diikat (let _ = atau ?) atau fungsi helper yang mengembalikan unit () membuat pemanggil mengira verifikasi sukses padahal hasilnya dibuang diam-diam.",
-        en: "During audits, trailing semicolons on standalone Result expressions or helper blocks accidentally returning unit () mean validations or arithmetic updates are silently dropped while the enclosing instruction continues.",
+      sections: [
+        {
+          title: {
+            id: "1. Statements vs Expressions & Menghilangkan Ternary",
+            en: "1. Statements vs Expressions & Direct Assignment",
+          },
+          body: {
+            id: "Deklarasi let x = 5u32; adalah statement (tidak menghasilkan nilai balik). Ekspresi x + 1 menghasilkan nilai 6. Karena if/else di Rust juga bertindak sebagai ekspresi, penetapan variabel seperti discount_rate bisa langsung diisi tanpa mut maupun ternary operator.",
+            en: "Binding declarations (let x = 5u32;) are statements producing no value, while x + 1 is an expression evaluating to 6. Because if/else is also an expression, bindings can receive computed values directly without mut or ternary syntax.",
+          },
+          code: `let limit: u64 = if is_whitelisted { 100_000 } else { 1_000 };`,
+        },
+        {
+          title: {
+            id: "2. Block Expressions {} & Tail Expression (Tanpa Semicolon)",
+            en: "2. Block Expressions {} & Semicolon Suppression",
+          },
+          body: {
+            id: "Variabel yang dibuat di dalam {} terisolasi di frame lokal (seperti pi pada block_expressions.rs), dan baris terakhir TANPA titik koma otomatis menjadi nilai kembalian blok. Sebaliknya, menambahkan titik koma (;) pada baris terakhir menindas nilai asli dan memaksa blok mengembalikan unit type ().",
+            en: "Local bindings created inside {} stay scoped to that block, while omitting a trailing semicolon on the final line returns its evaluated value. Appending a semicolon suppresses the value and returns unit ().",
+          },
+          code: `let cap = { let base = 100; base * 2 };   // Bernilai 200
+let dropped = { let base = 100; base * 2; }; // Bernilai ()`,
+        },
+        {
+          title: {
+            id: "3. Semantik Unit Type () & Efisiensi Stack 0 Byte (ZST)",
+            en: "3. Unit Type () Semantics & 0-Byte ZST Stack Efficiency",
+          },
+          body: {
+            id: "Tipe unit () adalah Zero-Sized Type (ZST) dengan ukuran memori tepat 0 byte (std::mem::size_of::<()>() == 0). Di blockchain Solana yang membatasi memori stack 4 KB per frame dan Compute Units ketat, Result<(), ProgramError> memberi laporan sukses tanpa membebani stack.",
+            en: "The unit type () is a Zero-Sized Type (ZST) consuming exactly 0 bytes (std::mem::size_of::<()>() == 0). Given Solana's strict 4 KB stack frame limit, Result<(), ProgramError> communicates success with zero memory overhead.",
+          },
+          code: `assert_eq!(std::mem::size_of::<()>(), 0); // Nol byte di stack/heap`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "Accidental Unit Return, CEI Order & Explicit Early Return",
+            en: "Unit Return Traps, Left-to-Right Order & CEI Pattern",
+          },
+          detail: {
+            id: "Tiga prinsip auditor Modul 07: (1) Waspadai trailing semicolon pada helper/Result expression yang membuang hasil cek, (2) Gunakan tail expression (tanpa ;) untuk hasil normal Ok(()) di akhir fungsi dan cadangkan keyword return eksplisit untuk guard clause penolakan awal, (3) Karena evaluasi argumen berjalan ketat kiri-ke-kanan, selalu pisahkan State Check sebelum State Mutation (Checks-Effects-Interactions).",
+            en: "Three key Modul 07 audit rules: (1) Watch for trailing semicolons dropping fallible results, (2) reserve tail expressions for normal completion and explicit return for early error guards, and (3) separate state checks before state mutations (Checks-Effects-Interactions) rather than mutating inside function-call arguments.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Lihat bagaimana broken_statement_demo menghasilkan () karena trailing semicolon.",
+          "Verifikasi compute_collateral_cap mengembalikan Option<u64> secara langsung lewat tail expression tanpa semicolon.",
+          "Biasakan #[must_use] pada fungsi kalkulasi penting agar nilai baliknya tidak terbuang oleh ';'.",
+        ],
+        en: [
+          "Inspect why broken_statement_demo returns () due to its trailing semicolon.",
+          "Confirm compute_collateral_cap returns Option<u64> via an un-terminated tail expression.",
+          "Use #[must_use] on critical evaluation helpers so callers cannot silently discard values.",
+        ],
       },
     },
     localCommand: "rustc challenge_07.rs -o challenge_07 && ./challenge_07",
@@ -866,17 +1356,91 @@ fn calculate_net_stake(gross: u64, fee_bps: u64) -> Option<u64> {
       en: "Audit labeled loops ('outer / 'inner), break-value propagation, and strict branch guards so settlement batches neither stall nor bypass checks.",
     },
     story: {
-      id: "Langsung berakar pada 08-Flow-of-Control/loops.rs ('luar/'dalam, break counter;, dan numbers.iter_mut()), BatchSettler memproses antrean kliring multi-batch. Kesalahan menarget label break keluar terlalu dini dari loop luar menyebabkan separuh antrean terlewati tanpa status error.",
-      en: "Drawn straight from your 08-Flow-of-Control/loops.rs notes ('luar/'dalam nested labels, break-with-value, and iter_mut()), BatchSettler processes nested clearing queues. Breaking the wrong loop label aborts outer batches silently instead of auditing remaining entries.",
+      id: "Langsung berakar pada 08-Flow-of-Control/loops.rs ('luar/'dalam, break counter;, dan numbers.iter_mut()), BatchSettler memproses antrean kliring multi-batch. Menarget label break yang salah atau memakai fallback wildcard pada match membuat entri berbahaya terlewati tanpa pembatalan transaksi.",
+      en: "Drawn straight from your 08-Flow-of-Control/loops.rs notes ('luar/'dalam nested labels, break-with-value, and iter_mut()), BatchSettler processes nested clearing queues. Mis-targeting loop labels or relying on permissive wildcards lets invalid entries pass without reverting.",
     },
     learningMaterial: {
-      concept: {
-        id: "Modul 08-Flow-of-Control mengajarkan ekspresi if/else, loop yang dapat mengembalikan nilai melalui break counter;, serta label loop ('luar: loop { 'dalam: loop { break 'luar; } }) sebelum berlanjut ke match dan let-else.",
-        en: "Module 08-Flow-of-Control teaches expression-based if/else, value-returning loop { break val; }, and nested loop labels ('outer / 'inner) ahead of match and let-else guards.",
+      overview: {
+        id: "Modul 08 (Flow of Control, salah satu dari 7 Modul Kritis Auditor!) membahas pengendalian alur eksekusi bertipe aman: if/else ekspresi, loop berlabel dan pengembalian nilai break, for iterator, exhaustive match & match guards, hingga pola modern if let / let-else.",
+        en: "Module 08 (Flow of Control, one of the 7 Critical Auditor Modules!) covers type-safe execution paths: expression-based if/else, value-returning and labeled loops, safe for-in iterators, exhaustive match & guards, plus concise if let / let-else.",
       },
-      auditLens: {
-        id: "Pada loop settlement atau iterasi account di Solana, break ke label yang keliru atau percabangan if/else tanpa cabang penolakan eksplisit meninggalkan transaksi setengah selesai (partial execution) sambil tetap mengembalikan Ok(()).",
-        en: "In batch settlement loops or remaining-account iterators on Solana, breaking the wrong loop label or skipping explicit failure branches commits partial state updates while silently returning success.",
+      sections: [
+        {
+          title: {
+            id: "1. Ekspresi if/else Seragam & loop Returning Value",
+            en: "1. Uniform if/else Expressions & Value-Returning loops",
+          },
+          body: {
+            id: "Seluruh cabang if dan else harus mengembalikan tipe data identik. Perulangan tak terbatas loop dapat mengembalikan nilai langsung melalui break counter; seperti pencarian nonce sederhana.",
+            en: "All branches of an if/else expression must evaluate to the exact same type. An unconditional loop can yield a result directly via break counter; upon termination.",
+          },
+          code: `let result = loop {
+    counter += 1;
+    if counter == 10 { break counter * 2; } // Menghasilkan 20
+};`,
+        },
+        {
+          title: {
+            id: "2. Labeled Loops ('luar / 'dalam) & Iterator Aman",
+            en: "2. Nested Loop Labels ('luar / 'dalam) & Safe Iterators",
+          },
+          body: {
+            id: "Loop bersarang dapat diberi label ('luar:, 'dalam:) sehingga break 'luar; langsung menghentikan loop paling luar tanpa perlu flag boolean tambahan. Untuk mengiterasi koleksi, pakai range inklusif 1..=5 atau .iter_mut() agar bebas kesalahan off-by-one.",
+            en: "Nested loops support explicit labels ('outer:, 'inner:) so break 'outer; or continue 'inner; jumps precisely across nesting levels. Range syntax 1..=5 and .iter_mut() eliminate manual index off-by-one bugs.",
+          },
+          code: `'luar: loop {
+    'dalam: loop {
+        break 'luar; // Keluar seketika dari loop terluar
+    }
+}`,
+        },
+        {
+          title: {
+            id: "3. Exhaustive match & Guards vs if let / let-else",
+            en: "3. Exhaustive match & Guards vs let-else Early Exits",
+          },
+          body: {
+            id: "Kompilator Rust memaksa match mencakup semua kemungkinan pola, mendukung range (13..=19) dan kondisi guard (Active(bal) if bal > 1000). Di Rust 1.65+, pola modern let-else menyingkat ekstraksi validasi sambil memaksa cabang else melakukan diverge (return, break).",
+            en: "The Rust compiler enforces exhaustive coverage across match arms while supporting ranges (13..=19) and guard predicates (Active(bal) if bal > 1000). Modern let-else clauses unwrap values cleanly while forcing the else branch to diverge.",
+          },
+          code: `let Some(key) = optional_signer else {
+    return Err("Missing signer"); // Wajib diverge (return / break)
+};`,
+        },
+      ],
+      auditNotes: [
+        {
+          title: {
+            id: "1. Bahaya Lazy Wildcard (_ =>) pada Enum Status Akun",
+            en: "1. Dangers of Lazy Wildcards (_ =>) on Account State Enums",
+          },
+          detail: {
+            id: "Memakai wildcard _ => execute_transfer() pada AccountStatus membuka celah besar apabila di masa depan ditambahkan varian baru seperti Uninitialized atau Closed. Selalu tulis seluruh varian secara eksplisit tanpa wildcard agar compiler memberi peringatan saat enum bertambah.",
+            en: "Using a catch-all _ => execute_transfer() arm silently authorizes any newly added enum variants in future upgrades (such as Uninitialized or Closed). Enumerate every variant explicitly so the compiler catches unhandled states.",
+          },
+        },
+        {
+          title: {
+            id: "2. DoS via Unbounded Loops (Solana 200.000 CU) & Forgotten Revert",
+            en: "2. Unbounded Loop CU Exhaustion DoS & let-else Safety",
+          },
+          detail: {
+            id: "Loop yang panjangnya bergantung penuh pada array dinamis user rentan kehabisan Compute Budget (200.000 CU di Solana), mengunci kontrak secara permanen (DoS). Gunakan pagination batas tetap, dan terapkan let-else untuk mencegah kelalaian return Err pada validasi bersarang.",
+            en: "Iterating over user-controlled dynamic arrays risks exhausting Solana's 200,000 Compute Unit budget (permanent DoS). Always cap or paginate batch loops and use let-else so missing checks always diverge cleanly.",
+          },
+        },
+      ],
+      checklist: {
+        id: [
+          "Telusuri bagaimana continue 'inner melewati dust zero sementara cap violation memicu return Err bersih.",
+          "Pastikan settle_batches menjumlahkan dengan checked_add agar batch besar tidak overflow.",
+          "Bandingkan dengan apply_yield_round pada Defensive Reference yang memakai return Err langsung tanpa break parsial.",
+        ],
+        en: [
+          "Trace how continue 'inner skips zero dust while cap violations return Err immediately.",
+          "Confirm settle_batches uses checked_add to prevent batch sum overflow.",
+          "Inspect apply_yield_round in Defensive Reference avoiding partial commit breaks.",
+        ],
       },
     },
     localCommand: "rustc challenge_08.rs -o challenge_08 && ./challenge_08",

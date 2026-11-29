@@ -519,10 +519,25 @@ export default function PlaygroundPage() {
                   <p className="workbench-summary">
                     {activeChallenge.summary[lang]}
                   </p>
+
+                  <nav
+                    className="workbench-jump-nav"
+                    aria-label={pt.jumpNavLabel}
+                  >
+                    <a href="#step-material" className="workbench-jump-link">
+                      {pt.jumpToMaterial}
+                    </a>
+                    <a href="#step-code" className="workbench-jump-link">
+                      {pt.jumpToCode}
+                    </a>
+                    <a href="#step-flag" className="workbench-jump-link">
+                      {pt.jumpToFlag}
+                    </a>
+                  </nav>
                 </div>
 
-                {/* STEP 1 FIRST: Storytelling Learning Material grounded in Kartiko's notes */}
-                <article className="story-panel">
+                {/* STEP 1 FIRST: Complete Module Material & Storytelling */}
+                <article id="step-material" className="story-panel">
                   <div className="step-section-head">
                     <span className="step-badge">{pt.storyStepBadge}</span>
                     <Link
@@ -543,30 +558,82 @@ export default function PlaygroundPage() {
                       </p>
                     </div>
 
-                    <div className="story-two-col">
-                      <div className="story-block">
-                        <h3 className="story-block-heading">
-                          {pt.conceptHeading}
-                        </h3>
-                        <p className="story-block-text">
-                          {activeChallenge.learningMaterial.concept[lang]}
-                        </p>
-                      </div>
+                    <div className="story-block">
+                      <h3 className="story-block-heading">
+                        {pt.overviewHeading}
+                      </h3>
+                      <p className="story-block-text">
+                        {activeChallenge.learningMaterial.overview[lang]}
+                      </p>
+                    </div>
 
-                      <div className="story-block">
-                        <h3 className="story-block-heading">
-                          {pt.auditLensHeading}
-                        </h3>
-                        <p className="story-block-text">
-                          {activeChallenge.learningMaterial.auditLens[lang]}
-                        </p>
+                    <div className="lesson-group">
+                      <h3 className="lesson-group-title">
+                        {pt.coreConceptsHeading}
+                      </h3>
+                      <div className="lesson-section-list">
+                        {activeChallenge.learningMaterial.sections.map(
+                          (sec, idx) => (
+                            <div key={idx} className="lesson-card">
+                              <h4 className="lesson-card-title">
+                                {sec.title[lang]}
+                              </h4>
+                              <p className="lesson-card-body">
+                                {sec.body[lang]}
+                              </p>
+                              {sec.code && (
+                                <pre className="lesson-mini-pre">
+                                  <code>{sec.code}</code>
+                                </pre>
+                              )}
+                            </div>
+                          )
+                        )}
                       </div>
+                    </div>
+
+                    <div className="lesson-group">
+                      <h3 className="lesson-group-title">
+                        {pt.auditNotesHeading}
+                      </h3>
+                      <div className="audit-notes-list">
+                        {activeChallenge.learningMaterial.auditNotes.map(
+                          (note, idx) => (
+                            <div key={idx} className="audit-note-card">
+                              <h4 className="lesson-card-title">
+                                {note.title[lang]}
+                              </h4>
+                              <p className="lesson-card-body">
+                                {note.detail[lang]}
+                              </p>
+                              {note.code && (
+                                <pre className="lesson-mini-pre">
+                                  <code>{note.code}</code>
+                                </pre>
+                              )}
+                            </div>
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="story-block">
+                      <h3 className="story-block-heading">
+                        {pt.checklistHeading}
+                      </h3>
+                      <ul className="lesson-checklist">
+                        {activeChallenge.learningMaterial.checklist[lang].map(
+                          (item, idx) => (
+                            <li key={idx}>{item}</li>
+                          )
+                        )}
+                      </ul>
                     </div>
                   </div>
                 </article>
 
                 {/* STEP 2 SECOND: Complete Playable Rust Code after reading the material */}
-                <div className="code-panel">
+                <div id="step-code" className="code-panel">
                   <div className="code-step-banner">
                     <span className="step-badge">{pt.codeStepBadge}</span>
                     <p className="code-step-lead">{pt.codeStepLead}</p>
@@ -629,7 +696,7 @@ export default function PlaygroundPage() {
                 </div>
 
                 {/* STEP 3: Review marker & Flag verifier */}
-                <div className="flag-panel">
+                <div id="step-flag" className="flag-panel">
                   <div className="flag-panel-head">
                     <div className="flag-panel-heading-group">
                       <span className="step-badge">{pt.flagStepBadge}</span>
