@@ -17,7 +17,7 @@ function renderNumberedCode(source) {
   const lines = source.split("\n");
   return lines.map((line, idx) => (
     <span key={idx} className="code-line">
-      <span className="code-line-no" aria-hidden="true">
+      <span className="code-line-num" aria-hidden="true">
         {String(idx + 1).padStart(2, "0")}
       </span>
       <span className="code-line-text">{line.length ? line : " "}</span>
@@ -223,23 +223,21 @@ export default function PlaygroundPage() {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="section playground-section">
+      <section className="playground-page-section">
         <div className="container">
-          <div className="page-header-block">
-            <div className="page-nav-links">
-              <Link href="/" className="back-link">
+          <div className="playground-page-header">
+            <div className="playground-subnav">
+              <Link href="/" className="editorial-link">
                 &larr; {pt.backHome}
               </Link>
-              <Link href="/learn#solana-roadmap" className="back-link">
+              <Link href="/learn#solana-roadmap" className="editorial-link">
                 {pt.viewRoadmap} &rarr;
               </Link>
             </div>
 
-            <div className="eyebrow" style={{ marginTop: "20px" }}>
-              {pt.pageTag}
-            </div>
-            <h1 className="page-title">{pt.title}</h1>
-            <p className="page-lead">{pt.lead}</p>
+            <div className="section-eyebrow">{pt.pageTag}</div>
+            <h1 className="notebook-title">{pt.title}</h1>
+            <p className="notebook-intro">{pt.lead}</p>
           </div>
 
           <div
@@ -247,7 +245,9 @@ export default function PlaygroundPage() {
             aria-label={pt.phasesHeading}
           >
             <div className="phase-bar-head">
-              <span className="section-label">{pt.phasesHeading}</span>
+              <span className="meta-heading" style={{ marginBottom: 0 }}>
+                {pt.phasesHeading}
+              </span>
               <span className="phase-bar-hint">{pt.phaseSwitchHint}</span>
             </div>
 
@@ -303,7 +303,7 @@ export default function PlaygroundPage() {
             {!isPhaseActive ? (
               <div className="coming-soon-card">
                 <div className="coming-soon-top">
-                  <span className="coming-soon-pill">
+                  <span className="status-pill">
                     {currentPhase.label[lang]} · {pt.comingSoonBadge}
                   </span>
                   <span className="tag-chip">{currentPhase.progress[lang]}</span>
@@ -349,7 +349,7 @@ export default function PlaygroundPage() {
                 <div className="phase-overview-card">
                   <div className="phase-overview-main">
                     <div className="phase-overview-top">
-                      <span className="tag-chip">
+                      <span className="status-pill is-active">
                         {currentPhase.label[lang]} · {pt.activePhaseBadge}
                       </span>
                       <span className="tag-chip">
@@ -389,9 +389,7 @@ export default function PlaygroundPage() {
                 >
                   <button
                     type="button"
-                    className={`filter-btn ${
-                      tierFilter === "all" ? "active" : ""
-                    }`}
+                    className="filter-btn"
                     aria-pressed={tierFilter === "all"}
                     onClick={() => setTierFilter("all")}
                   >
@@ -399,9 +397,7 @@ export default function PlaygroundPage() {
                   </button>
                   <button
                     type="button"
-                    className={`filter-btn ${
-                      tierFilter === "basic" ? "active" : ""
-                    }`}
+                    className="filter-btn"
                     aria-pressed={tierFilter === "basic"}
                     onClick={() => setTierFilter("basic")}
                   >
@@ -409,9 +405,7 @@ export default function PlaygroundPage() {
                   </button>
                   <button
                     type="button"
-                    className={`filter-btn ${
-                      tierFilter === "auditor" ? "active" : ""
-                    }`}
+                    className="filter-btn"
                     aria-pressed={tierFilter === "auditor"}
                     onClick={() => setTierFilter("auditor")}
                   >
@@ -420,7 +414,7 @@ export default function PlaygroundPage() {
                 </div>
 
                 {filteredChallenges.length === 0 ? (
-                  <div className="empty-state">{pt.emptyState}</div>
+                  <div className="empty-box">{pt.emptyState}</div>
                 ) : (
                   <div className="challenge-grid">
                     {filteredChallenges.map((ch) => {
@@ -449,22 +443,24 @@ export default function PlaygroundPage() {
                                 {repoStatusLabel}
                               </span>
                               {isReviewed && (
-                                <span className="challenge-reviewed-pill">
+                                <span className="status-pill is-active">
                                   {pt.reviewedBadge}
                                 </span>
                               )}
                             </div>
                           </div>
 
-                          <h3 className="challenge-title">{ch.title}</h3>
-                          <p className="challenge-summary">{ch.summary[lang]}</p>
+                          <h3 className="challenge-card-title">{ch.title}</h3>
+                          <p className="challenge-card-summary">
+                            {ch.summary[lang]}
+                          </p>
 
                           <div className="challenge-card-foot">
                             <Link
                               href={ch.moduleAnchor}
                               className="challenge-module-link"
                             >
-                              {ch.moduleRef}
+                              {ch.moduleRef} &rarr;
                             </Link>
                             <button
                               type="button"
@@ -481,7 +477,7 @@ export default function PlaygroundPage() {
                 )}
               </>
             ) : (
-              <div className="workbench-shell">
+              <div className="workbench-wrap">
                 <div className="workbench-topbar">
                   <button
                     type="button"
@@ -508,15 +504,15 @@ export default function PlaygroundPage() {
                     </span>
                     <Link
                       href={activeChallenge.moduleAnchor}
-                      className="tag-chip"
+                      className="tag-chip challenge-module-chip"
                     >
                       {activeChallenge.moduleRef} &rarr;
                     </Link>
                   </div>
                 </div>
 
-                <div className="workbench-header">
-                  <div className="challenge-num">
+                <div className="workbench-head">
+                  <div className="challenge-num" style={{ marginBottom: "6px" }}>
                     #{activeChallenge.num} · {currentPhase.label[lang]}
                   </div>
                   <h2 className="workbench-title">{activeChallenge.title}</h2>
@@ -533,12 +529,12 @@ export default function PlaygroundPage() {
                       href={activeChallenge.moduleAnchor}
                       className="challenge-module-link"
                     >
-                      {activeChallenge.moduleRef}
+                      {activeChallenge.moduleRef} &rarr;
                     </Link>
                   </div>
 
                   <div className="story-blocks">
-                    <div className="story-block">
+                    <div className="story-block story-block-narrative">
                       <h3 className="story-block-heading">
                         {pt.storyIntroHeading}
                       </h3>
@@ -578,7 +574,7 @@ export default function PlaygroundPage() {
 
                   <div className="code-panel-bar">
                     <div
-                      className="segmented-control"
+                      className="code-tab-group"
                       role="tablist"
                       aria-label={pt.codeStepBadge}
                     >
@@ -586,7 +582,7 @@ export default function PlaygroundPage() {
                         type="button"
                         role="tab"
                         aria-selected={codeTab === "challenge"}
-                        className={codeTab === "challenge" ? "active" : ""}
+                        className="tab-btn"
                         onClick={() => setCodeTab("challenge")}
                       >
                         {pt.tabChallenge}
@@ -595,7 +591,7 @@ export default function PlaygroundPage() {
                         type="button"
                         role="tab"
                         aria-selected={codeTab === "defensive"}
-                        className={codeTab === "defensive" ? "active" : ""}
+                        className="tab-btn"
                         onClick={() => setCodeTab("defensive")}
                       >
                         {pt.tabDefensive}
@@ -604,7 +600,7 @@ export default function PlaygroundPage() {
 
                     <button
                       type="button"
-                      className="code-copy-btn"
+                      className="btn-secondary code-copy-btn"
                       onClick={() =>
                         copySource(
                           `${activeChallenge.id}-${codeTab}`,
@@ -635,14 +631,16 @@ export default function PlaygroundPage() {
                 {/* STEP 3: Review marker & Flag verifier */}
                 <div className="flag-panel">
                   <div className="flag-panel-head">
-                    <div>
+                    <div className="flag-panel-heading-group">
                       <span className="step-badge">{pt.flagStepBadge}</span>
-                      <div className="flag-panel-title">{pt.flagLabel}</div>
+                      <h3 className="flag-panel-title">{pt.flagLabel}</h3>
                     </div>
                     <button
                       type="button"
                       className={`btn-secondary ${
-                        reviewedIds.includes(activeChallenge.id) ? "active" : ""
+                        reviewedIds.includes(activeChallenge.id)
+                          ? "is-reviewed-btn"
+                          : ""
                       }`}
                       aria-pressed={reviewedIds.includes(activeChallenge.id)}
                       onClick={() => toggleReviewed(activeChallenge.id)}
@@ -685,7 +683,7 @@ export default function PlaygroundPage() {
 
                   {flagState.status !== "idle" && (
                     <p
-                      className={`flag-status-${flagState.status}`}
+                      className={`flag-status-msg flag-status-${flagState.status}`}
                       role={isFlagOk ? "status" : "alert"}
                     >
                       {flagState.message}

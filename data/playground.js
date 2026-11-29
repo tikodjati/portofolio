@@ -636,23 +636,23 @@ fn verify_and_commit(limit: &mut u64, debit: u64) -> Result<(), &'static str> {
     moduleRef: "05-Types",
     moduleStatus: "Done",
     moduleAnchor: "/learn#module-05",
-    title: "Silent `as` Truncation & Unit Aliasing",
+    title: "Silent as Truncation & Unit Aliasing",
     summary: {
-      id: "Menyingkirkan casting `as` yang memotong bit secara diam-diam (seperti 1000_u32 as u8 -> 232) dan membedakan alias tipe dari unit proteksi sebenarnya.",
-      en: "Eliminate silent bitwise truncation via `as` casts (such as 1000_u32 as u8 -> 232) and separate syntactic type aliases from true domain unit safety.",
+      id: "Menyingkirkan casting as yang memotong bit secara diam-diam (seperti 1000_u32 as u8 -> 232) dan membedakan alias tipe dari unit proteksi sebenarnya.",
+      en: "Eliminate silent bitwise truncation via as casts (such as 1000_u32 as u8 -> 232) and separate syntactic type aliases from true domain unit safety.",
     },
     story: {
-      id: "Mengacu pada eksperimenmu di 05-Types/types_intro.rs (big_number: u32 = 1000 dicasting ke u8 menghasilkan 232, dan type MicroLamports = u64), modul FeeRouter menaruh fee protokol ke integer 8-bit dengan operator `as`, serta menerima nilai lamports mentah tanpa membedakannya dari microlamports.",
-      en: "Matching your experiments in 05-Types/types_intro.rs (1000_u32 cast with `as u8` yielding 232 modulo 2^8, plus `type MicroLamports = u64`), FeeRouter narrows fee tiers via `as` and mixes raw u64 aliases across compute-budget functions.",
+      id: "Mengacu pada eksperimenmu di 05-Types/types_intro.rs (big_number: u32 = 1000 dicasting ke u8 menghasilkan 232, dan type MicroLamports = u64), modul FeeRouter menaruh fee protokol ke integer 8-bit dengan operator as, serta menerima nilai lamports mentah tanpa membedakannya dari microlamports.",
+      en: "Matching your experiments in 05-Types/types_intro.rs (1000_u32 cast with as u8 yielding 232 modulo 2^8, plus type MicroLamports = u64), FeeRouter narrows fee tiers via as and mixes raw u64 aliases across compute-budget functions.",
     },
     learningMaterial: {
       concept: {
-        id: "Operator `as` di Rust tidak pernah gagal saat runtime: bila nilai melampaui kapasitas tipe tujuan, bit atas dipotong begitu saja (1000 mod 256 = 232). Sementara `type Alias = u64` hanyalah nama panggilan; compiler tetap menganggapnya u64 biasa.",
-        en: "Rust's `as` operator never returns an error on overflow: excess high bits are silently dropped (1000 mod 256 = 232). Meanwhile, `type MicroLamports = u64` is strictly a compiler alias and offers zero protection against passing Lamports where MicroLamports are expected.",
+        id: "Operator as di Rust tidak pernah gagal saat runtime: bila nilai melampaui kapasitas tipe tujuan, bit atas dipotong begitu saja (1000 mod 256 = 232). Sementara type Alias = u64 hanyalah nama panggilan; compiler tetap menganggapnya u64 biasa.",
+        en: "Rust's as operator never returns an error on overflow: excess high bits are silently dropped (1000 mod 256 = 232). Meanwhile, type MicroLamports = u64 is strictly a compiler alias and offers zero protection against passing Lamports where MicroLamports are expected.",
       },
       auditLens: {
-        id: "Dalam audit smart contract, `amount as u32` atau `fee as u8` adalah temuan High-Severity klasik karena angka besar dapat menyusut menjadi biaya mendekati nol. Gunakan `u8::try_from(...)` untuk konversi aman dan newtype wrapper `struct MicroLamports(u64)` untuk memisahkan satuan ekonomi.",
-        en: "In smart contract audits, narrowing `as` casts (`amount as u32`, `bps as u8`) are classic high-severity bugs because large fees truncate toward zero. Prefer `TryFrom` conversions and distinct newtype structs over bare type aliases.",
+        id: "Dalam audit smart contract, amount as u32 atau fee as u8 adalah temuan High-Severity klasik karena angka besar dapat menyusut menjadi biaya mendekati nol. Gunakan u8::try_from(...) untuk konversi aman dan newtype wrapper struct MicroLamports(u64) untuk memisahkan satuan ekonomi.",
+        en: "In smart contract audits, narrowing as casts (amount as u32, bps as u8) are classic high-severity bugs because large fees truncate toward zero. Prefer TryFrom conversions and distinct newtype structs over bare type aliases.",
       },
     },
     localCommand: "rustc challenge_05.rs -o challenge_05 && ./challenge_05",
@@ -796,7 +796,7 @@ impl TryFrom<(u8, u64)> for VaultInstruction {
     moduleAnchor: "/learn#module-07",
     title: "Block Expressions & Semicolon Unit Drop",
     summary: {
-      id: "Membedakan statement berakhiran `;` (bernilai unit ()) dengan tail expression di dalam block expressions agar evaluasi risiko dan perhitungan vault tidak hilang.",
+      id: "Membedakan statement berakhiran titik koma (;) yang bernilai unit () dengan tail expression di dalam block expressions agar evaluasi risiko vault tidak hilang.",
       en: "Distinguish semicolon-terminated statements evaluating to unit () from tail expressions inside blocks so risk scores and guard checks are preserved.",
     },
     story: {
@@ -805,12 +805,12 @@ impl TryFrom<(u8, u64)> for VaultInstruction {
     },
     learningMaterial: {
       concept: {
-        id: "Hampir semua blok {} di Rust adalah expression yang mengembalikan nilai baris terakhir TANPA titik koma (;). Begitu baris terakhir diberi `;`, blok berubah menjadi statement dan nilainya otomatis menjadi unit `()`.",
-        en: "Nearly every {} block in Rust is an expression evaluating to its final item when the trailing semicolon is omitted. Appending `;` converts that final expression into a statement returning unit `()`.",
+        id: "Hampir semua blok {} di Rust adalah expression yang mengembalikan nilai baris terakhir TANPA titik koma (;). Begitu baris terakhir diberi titik koma, blok berubah menjadi statement dan nilainya otomatis menjadi unit ().",
+        en: "Nearly every {} block in Rust is an expression evaluating to its final item when the trailing semicolon is omitted. Appending a semicolon converts that final expression into a statement returning unit ().",
       },
       auditLens: {
-        id: "Dalam review kode audit, ekspresi seperti `checked_sub(...)` yang diakhiri `;` tanpa diikat (`let _ =` atau `?`) atau fungsi helper yang me-return `()` membuat pemanggil mengira verifikasi telah mengembalikan status valid, padahal hasilnya dibuang diam-diam.",
-        en: "During audits, trailing semicolons on standalone `Result` expressions or helper blocks accidentally returning `()` mean validations or arithmetic updates are silently dropped while the enclosing instruction continues.",
+        id: "Dalam review kode audit, ekspresi seperti checked_sub(...) yang diakhiri titik koma tanpa diikat (let _ = atau ?) atau fungsi helper yang mengembalikan unit () membuat pemanggil mengira verifikasi sukses padahal hasilnya dibuang diam-diam.",
+        en: "During audits, trailing semicolons on standalone Result expressions or helper blocks accidentally returning unit () mean validations or arithmetic updates are silently dropped while the enclosing instruction continues.",
       },
     },
     localCommand: "rustc challenge_07.rs -o challenge_07 && ./challenge_07",
@@ -862,20 +862,20 @@ fn calculate_net_stake(gross: u64, fee_bps: u64) -> Option<u64> {
     moduleAnchor: "/learn#module-08",
     title: "Labeled Loops & Strict Control Paths",
     summary: {
-      id: "Mengaudit alur `loop` berlabel ('luar / 'dalam), nilai `break`, dan percabangan otorisasi agar batch settlement tidak berhenti prematur atau meloloskan state salah.",
+      id: "Mengaudit alur loop berlabel ('luar / 'dalam), nilai break, dan percabangan otorisasi agar batch settlement tidak berhenti prematur atau meloloskan state salah.",
       en: "Audit labeled loops ('outer / 'inner), break-value propagation, and strict branch guards so settlement batches neither stall nor bypass checks.",
     },
     story: {
-      id: "Langsung berakar pada 08-Flow-of-Control/loops.rs ('luar/'dalam, break counter;, dan numbers.iter_mut()), BatchSettler memproses antrean kliring multi-batch. Kesalahan menarget label `break` keluar terlalu dini dari loop luar menyebabkan separuh antrean terlewati tanpa status error.",
+      id: "Langsung berakar pada 08-Flow-of-Control/loops.rs ('luar/'dalam, break counter;, dan numbers.iter_mut()), BatchSettler memproses antrean kliring multi-batch. Kesalahan menarget label break keluar terlalu dini dari loop luar menyebabkan separuh antrean terlewati tanpa status error.",
       en: "Drawn straight from your 08-Flow-of-Control/loops.rs notes ('luar/'dalam nested labels, break-with-value, and iter_mut()), BatchSettler processes nested clearing queues. Breaking the wrong loop label aborts outer batches silently instead of auditing remaining entries.",
     },
     learningMaterial: {
       concept: {
-        id: "Modul 08-Flow-of-Control mengajarkan ekspresi `if/else`, `loop` yang dapat mengembalikan nilai melalui `break counter;`, serta label loop (`'luar: loop { 'dalam: loop { break 'luar; } }`) sebelum berlanjut ke `match` dan `let-else`.",
-        en: "Module 08-Flow-of-Control teaches expression-based `if/else`, value-returning `loop { break val; }`, and nested loop labels (`'outer` / `'inner`) ahead of `match` and `let-else` guards.",
+        id: "Modul 08-Flow-of-Control mengajarkan ekspresi if/else, loop yang dapat mengembalikan nilai melalui break counter;, serta label loop ('luar: loop { 'dalam: loop { break 'luar; } }) sebelum berlanjut ke match dan let-else.",
+        en: "Module 08-Flow-of-Control teaches expression-based if/else, value-returning loop { break val; }, and nested loop labels ('outer / 'inner) ahead of match and let-else guards.",
       },
       auditLens: {
-        id: "Pada loop settlement atau iterasi account di Solana, `break` ke label yang keliru atau percabangan `if/else` tanpa cabang penolakan eksplisit meninggalkan transaksi setengah selesai (`partial execution`) sambil tetap mengembalikan Ok(()).",
+        id: "Pada loop settlement atau iterasi account di Solana, break ke label yang keliru atau percabangan if/else tanpa cabang penolakan eksplisit meninggalkan transaksi setengah selesai (partial execution) sambil tetap mengembalikan Ok(()).",
         en: "In batch settlement loops or remaining-account iterators on Solana, breaking the wrong loop label or skipping explicit failure branches commits partial state updates while silently returning success.",
       },
     },
