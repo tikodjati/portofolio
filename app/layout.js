@@ -1,13 +1,13 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteProvider } from "../components/SiteProvider";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SearchDialog from "../components/SearchDialog";
 
-const sans = Inter({
+const sans = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });

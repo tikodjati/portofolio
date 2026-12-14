@@ -31,18 +31,20 @@ export const UI_COPY = {
       ctaProjects: "Lihat proyek",
       avatarAlt: "Foto profil Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
+      templateHint: "Template Slot Foto · Siap Dipasang",
     },
     toolsLabel: "Perangkat & fokus teknis",
     about: {
-      eyebrow: "Profil",
+      eyebrow: "Tentang",
       heading: "Saya mempelajari sistem dengan cara menguji asumsi di baliknya.",
       paragraphs: [
         "Fokus utama saya berada di persimpangan penetration testing aplikasi web dan jaringan, pemantauan SOC berbasis Wazuh, serta audit keamanan smart contract di ekosistem Rust dan Solana.",
         "Setiap eksperimen, konfigurasi lab, dan temuan kerentanan saya catat secara terstruktur agar proses verifikasi dapat diulang dan diaudit.",
       ],
-      educationLabel: "Pendidikan",
+      educationLabel: "Kredensial & Sertifikasi",
       certsLabel: "Sertifikasi Terverifikasi",
-      credentialIdLabel: "ID Kredensial",
+      credentialIdLabel: "ID",
+      timelineNow: "Sekarang",
     },
     learnPreview: {
       eyebrow: "Catatan Belajar Publik",
@@ -50,30 +52,40 @@ export const UI_COPY = {
       subtitle:
         "Dokumentasi terbuka untuk tiga jalur utama: sertifikasi CPTS, audit keamanan smart contract Solana berbasis Rust, dan persiapan Red Teaming AWS.",
       cta: "Lihat seluruh catatan /learn",
+      playgroundCta: "Mainkan /playground CTF",
       updatedLabel: "Pembaruan terbaru",
     },
     projects: {
-      eyebrow: "Proyek",
+      eyebrow: "Pilihan Karya",
       heading: "Yang dibangun",
       subtitle:
-        "Kumpulan skrip enumerasi, framework OSINT, dan arsitektur home lab SOC yang dikembangkan untuk kebutuhan pengujian dan pembelajaran praktis.",
+        "Kumpulan skrip enumerasi, framework OSINT, dan arsitektur home lab SOC yang dikembangkan untuk pengujian dan pembelajaran praktis.",
       inspect: "Lihat repositori",
     },
     experience: {
       eyebrow: "Rekam Jejak",
-      heading: "Pengalaman",
+      heading: "Pengalaman kerja",
       subtitle:
-        "Peran teknis, magang keamanan siber, dan kontribusi organisasi yang berfokus pada pengujian sistem serta penguatan infrastruktur.",
+        "Peran teknis, magang keamanan siber, dan proyek konsultasi infrastruktur.",
       currentBadge: "Aktif",
+      proBonoHeading: "Organisasi & komunitas",
+    },
+    figures: {
+      eyebrow: "Galeri Visual",
+      heading: "Figures",
+      subtitle:
+        "Template bingkai foto asimetris beserta ruang quote dan deskripsi (isi lewat data/gallery.js & folder public/gallery/).",
     },
     contact: {
       eyebrow: "Kontak",
-      heading: "Terhubung untuk diskusi teknis.",
+      heading: "Mari berdiskusi jika arah kerja sejalan.",
       paragraphs: [
         "Terbuka untuk diskusi seputar pengujian keamanan aplikasi, audit smart contract Rust/Solana, maupun peluang magang dan kolaborasi riset.",
         "Jika ada kebutuhan yang sejalan, silakan hubungi lewat email atau tautan di bawah.",
       ],
       emailLabel: "Email",
+      copy: "Salin",
+      copied: "Tersalin",
       linksLabel: "Tautan",
     },
     footer: {
@@ -120,18 +132,20 @@ export const UI_COPY = {
       ctaProjects: "Inspect projects",
       avatarAlt: "Portrait of Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
+      templateHint: "Photo Slot Template · Ready to Mount",
     },
     toolsLabel: "Tooling & technical focus",
     about: {
-      eyebrow: "Profile",
+      eyebrow: "About",
       heading: "I study systems by testing where their assumptions break.",
       paragraphs: [
         "My work sits at the intersection of web and network penetration testing, Wazuh SIEM engineering, and Rust/Solana smart contract security auditing.",
         "Every lab setup, exploit reproduction, and learning module is written down as structured verification notes.",
       ],
-      educationLabel: "Education",
+      educationLabel: "Credentials",
       certsLabel: "Verified Certifications",
-      credentialIdLabel: "Credential ID",
+      credentialIdLabel: "ID",
+      timelineNow: "Now",
     },
     learnPreview: {
       eyebrow: "Public Learning Notebook",
@@ -139,30 +153,40 @@ export const UI_COPY = {
       subtitle:
         "Live learning log tracking three tracks: CPTS penetration testing, Rust and Solana smart contract security auditing, and AWS Red Teaming.",
       cta: "Open full /learn tracker",
+      playgroundCta: "Open /playground CTF",
       updatedLabel: "Latest update",
     },
     projects: {
-      eyebrow: "Projects",
+      eyebrow: "Selected",
       heading: "What I built",
       subtitle:
         "Enumeration scripts, OSINT tooling, and home SOC architectures built for practical security testing and continuous lab work.",
-      inspect: "Inspect repository",
+      inspect: "Code",
     },
     experience: {
       eyebrow: "Work Record",
-      heading: "Experience",
+      heading: "Work record",
       subtitle:
-        "Technical engagements, cybersecurity internships, and community work focused on infrastructure hardening and testing.",
+        "Technical engagements, cybersecurity internships, and infrastructure hardening work.",
       currentBadge: "Active",
+      proBonoHeading: "Pro bono & community",
+    },
+    figures: {
+      eyebrow: "Visual Index",
+      heading: "Figures",
+      subtitle:
+        "Masonry photo and reflection quote templates (populate images and copy in data/gallery.js + public/gallery/).",
     },
     contact: {
       eyebrow: "Contact",
       heading: "When the work aligns.",
       paragraphs: [
-        "Available for technical conversations on web/network security testing, Rust and Solana contract auditing, and engineering internships.",
+        "I work across cybersecurity testing, Wazuh SIEM systems, and Rust/Solana contract auditing, and I am open to meaningful projects.",
         "Reach out via email or the profiles below.",
       ],
       emailLabel: "Email",
+      copy: "Copy",
+      copied: "Copied",
       linksLabel: "Profiles",
     },
     footer: {
