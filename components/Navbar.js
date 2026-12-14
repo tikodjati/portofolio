@@ -12,15 +12,10 @@ export default function Navbar() {
   const triggerRef = useRef(null);
   const t = UI_COPY[lang];
 
-  const isLearn = pathname === "/learn" || pathname === "/learn/";
-  const isPlayground = pathname === "/playground" || pathname === "/playground/";
-
   const navLinks = [
     { href: "/#about", label: t.nav.about, active: false },
     { href: "/#projects", label: t.nav.projects, active: false },
     { href: "/#experience", label: t.nav.experience, active: false },
-    { href: "/learn", label: t.nav.learn, active: isLearn },
-    { href: "/playground", label: t.nav.playground, active: isPlayground },
     { href: "/#contact", label: t.nav.contact, active: false },
   ];
 

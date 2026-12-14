@@ -2,8 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CERTS, EXP, PROJECTS, UI_COPY } from "../data/content";
-import { AWS_RED_TEAM_TRACK, CPTS_TRACK, RUST_MODULES, SOLANA_ROADMAP_PHASES, TRACK_OVERVIEW, WEB3_PREREQUISITES } from "../data/learn";
-import { PLAYGROUND_CHALLENGES, PLAYGROUND_PHASES } from "../data/playground";
 import { useSite } from "./SiteProvider";
 
 export default function SearchDialog() {
@@ -45,96 +43,6 @@ export default function SearchDialog() {
 
   const index = useMemo(() => {
     const items = [];
-
-    TRACK_OVERVIEW.forEach((tr) => {
-      items.push({
-        id: `track-${tr.id}`,
-        group: t.search.groups.learn,
-        title: `${tr.name} (${tr.metric})`,
-        desc: tr.summary[lang],
-        href: `/learn${tr.anchor}`,
-        keywords: `${tr.name} ${tr.metric} ${tr.summary[lang]}`,
-      });
-    });
-
-    RUST_MODULES.forEach((m) => {
-      items.push({
-        id: `rust-${m.num}`,
-        group: t.search.groups.learn,
-        title: `Rust ${m.num}: ${m.title} [${m.status}]`,
-        desc: m.topics,
-        href: `/learn#module-${m.num}`,
-        keywords: `rust solana audit ${m.num} ${m.title} ${m.topics} ${m.files.join(" ")} ${
-          m.auditorFocus ? m.auditorFocus[lang] : ""
-        }`,
-      });
-    });
-
-    WEB3_PREREQUISITES.forEach((p, idx) => {
-      items.push({
-        id: `prereq-${idx}`,
-        group: t.search.groups.learn,
-        title: p.title,
-        desc: p.detail[lang],
-        href: "/learn#web3-prereqs",
-        keywords: `solana web3 prereq ${p.title} ${p.detail[lang]}`,
-      });
-    });
-
-    SOLANA_ROADMAP_PHASES.forEach((ph) => {
-      items.push({
-        id: `phase-${ph.phase}`,
-        group: t.search.groups.learn,
-        title: `${ph.phase}: ${ph.title}`,
-        desc: ph.items.join(" / "),
-        href: "/learn#solana-roadmap",
-        keywords: `solana roadmap ${ph.phase} ${ph.title} ${ph.items.join(" ")}`,
-      });
-    });
-
-    PLAYGROUND_PHASES.forEach((ph) => {
-      items.push({
-        id: `pg-phase-${ph.id}`,
-        group: t.search.groups.playground,
-        title: `${ph.label[lang]}: ${ph.title[lang]}`,
-        desc: ph.progress[lang],
-        href: `/playground#${ph.id}`,
-        keywords: `playground phase ${ph.num} ${ph.title[lang]} ${ph.progress[lang]} ${ph.scope.join(" ")}`,
-      });
-    });
-
-    PLAYGROUND_CHALLENGES.forEach((ch) => {
-      items.push({
-        id: `pg-${ch.id}`,
-        group: t.search.groups.playground,
-        title: `#${ch.num} ${ch.title} [${ch.tier}]`,
-        desc: ch.summary[lang],
-        href: `/playground#${ch.id}`,
-        keywords: `playground ctf rust ${ch.num} ${ch.title} ${ch.tier} ${ch.moduleRef} ${ch.summary[lang]}`,
-      });
-    });
-
-    CPTS_TRACK.domains.forEach((d, idx) => {
-      items.push({
-        id: `cpts-${idx}`,
-        group: t.search.groups.learn,
-        title: `CPTS: ${d.name[lang]}`,
-        desc: d.detail[lang],
-        href: "/learn#track-cpts",
-        keywords: `cpts htb pentest ${d.name[lang]} ${d.detail[lang]}`,
-      });
-    });
-
-    AWS_RED_TEAM_TRACK.plannedAreas.forEach((a, idx) => {
-      items.push({
-        id: `aws-${idx}`,
-        group: t.search.groups.learn,
-        title: `AWS Red Team: ${a.title}`,
-        desc: a.detail[lang],
-        href: "/learn#track-aws",
-        keywords: `aws red team carts cloud iam ${a.title} ${a.detail[lang]}`,
-      });
-    });
 
     PROJECTS.forEach((p) => {
       items.push({
@@ -208,11 +116,11 @@ export default function SearchDialog() {
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <label htmlFor="notebook-search-input" className="search-dialog-label">
+        <label htmlFor="portfolio-search-input" className="search-dialog-label">
           {t.nav.search}
         </label>
         <input
-          id="notebook-search-input"
+          id="portfolio-search-input"
           ref={inputRef}
           type="search"
           className="search-dialog-input"
@@ -222,7 +130,7 @@ export default function SearchDialog() {
           autoComplete="off"
           spellCheck={false}
         />
-        <button type="button" className="sidebar-toggle-btn" onClick={closeSearch}>
+        <button type="button" className="dialog-close-btn" onClick={closeSearch}>
           ESC
         </button>
       </div>

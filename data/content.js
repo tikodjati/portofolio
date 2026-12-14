@@ -3,7 +3,6 @@ export const SITE = {
   handle: "@tikodjati",
   domain: "portofolio",
   repoUrl: "https://github.com/tikodjati/portofolio",
-  learnRepoUrl: "https://github.com/tikodjati/Rust-Smart-Contract-Security-Audit",
 };
 
 export const UI_COPY = {
@@ -13,8 +12,6 @@ export const UI_COPY = {
       about: "Tentang",
       projects: "Karya",
       experience: "Pengalaman",
-      learn: "/learn",
-      playground: "/playground",
       contact: "Kontak",
       search: "Cari",
       menuOpen: "Menu",
@@ -26,8 +23,6 @@ export const UI_COPY = {
     },
     hero: {
       statusLabel: "Tersedia untuk kolaborasi riset & keamanan",
-      ctaLearn: "Buka catatan /learn",
-      ctaPlayground: "Buka /playground",
       ctaProjects: "Lihat proyek",
       avatarAlt: "Foto profil Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
@@ -45,15 +40,6 @@ export const UI_COPY = {
       certsLabel: "Sertifikasi Terverifikasi",
       credentialIdLabel: "ID",
       timelineNow: "Sekarang",
-    },
-    learnPreview: {
-      eyebrow: "Catatan Belajar Publik",
-      heading: "Progres /learn saat ini",
-      subtitle:
-        "Dokumentasi terbuka untuk tiga jalur utama: sertifikasi CPTS, audit keamanan smart contract Solana berbasis Rust, dan persiapan Red Teaming AWS.",
-      cta: "Lihat seluruh catatan /learn",
-      playgroundCta: "Mainkan /playground CTF",
-      updatedLabel: "Pembaruan terbaru",
     },
     projects: {
       eyebrow: "Pilihan Karya",
@@ -92,15 +78,13 @@ export const UI_COPY = {
       rights: "Seluruh konten bersumber dari data nyata dan catatan repositori lokal.",
     },
     search: {
-      placeholder: "Cari proyek, sertifikasi, modul Rust, CPTS, atau AWS...",
+      placeholder: "Cari proyek, sertifikasi, atau pengalaman...",
       shortcutHint: "Tekan ESC untuk tutup",
-      searching: "Mencari catatan...",
+      searching: "Mencari...",
       emptyTitle: "Tidak ada hasil yang cocok",
-      emptyHint: "Coba kata kunci lain seperti Rust, CPTS, Wazuh, atau AWS, lalu tekan Reset.",
+      emptyHint: "Coba kata kunci lain seperti Wazuh, Python, VPN, atau C3SA, lalu tekan Reset.",
       reset: "Reset pencarian",
       groups: {
-        learn: "Catatan /learn",
-        playground: "Playground Rust",
         project: "Proyek",
         cert: "Sertifikasi",
         experience: "Pengalaman",
@@ -114,8 +98,6 @@ export const UI_COPY = {
       about: "About",
       projects: "Projects",
       experience: "Work record",
-      learn: "/learn",
-      playground: "/playground",
       contact: "Contact",
       search: "Search",
       menuOpen: "Menu",
@@ -127,8 +109,6 @@ export const UI_COPY = {
     },
     hero: {
       statusLabel: "Open to security research & engineering work",
-      ctaLearn: "Open /learn notebook",
-      ctaPlayground: "Open /playground",
       ctaProjects: "Inspect projects",
       avatarAlt: "Portrait of Kartiko Damar Jati",
       avatarCaption: "Yogyakarta, Indonesia",
@@ -146,15 +126,6 @@ export const UI_COPY = {
       certsLabel: "Verified Certifications",
       credentialIdLabel: "ID",
       timelineNow: "Now",
-    },
-    learnPreview: {
-      eyebrow: "Public Learning Notebook",
-      heading: "Current /learn progress",
-      subtitle:
-        "Live learning log tracking three tracks: CPTS penetration testing, Rust and Solana smart contract security auditing, and AWS Red Teaming.",
-      cta: "Open full /learn tracker",
-      playgroundCta: "Open /playground CTF",
-      updatedLabel: "Latest update",
     },
     projects: {
       eyebrow: "Selected",
@@ -193,15 +164,13 @@ export const UI_COPY = {
       rights: "All entries reflect real credentials and local repository logs.",
     },
     search: {
-      placeholder: "Search projects, certs, Rust modules, CPTS, or AWS...",
+      placeholder: "Search projects, certifications, or experience...",
       shortcutHint: "Press ESC to close",
-      searching: "Searching notebook...",
+      searching: "Searching...",
       emptyTitle: "No matching entries found",
-      emptyHint: "Try another term such as Rust, CPTS, Wazuh, or AWS, or clear the query.",
+      emptyHint: "Try another term such as Wazuh, Python, VPN, or C3SA, or clear the query.",
       reset: "Clear search",
       groups: {
-        learn: "/learn Notebook",
-        playground: "/playground Challenges",
         project: "Projects",
         cert: "Certifications",
         experience: "Work Record",
@@ -275,14 +244,6 @@ export const SKILLS = [
   {
     level: { id: "Sistem & Bahasa", en: "Systems & Languages" },
     tags: ["Python Scripting", "Linux & Bash", "Rust (Fundamentals)", "VPN & Zero-Trust Segmentation"],
-  },
-  {
-    level: { id: "Sedang Ditempuh (/learn)", en: "Active Tracks (/learn)" },
-    tags: [
-      "CPTS (Hack The Box - 50%)",
-      "Solana Smart Contract Security Audit",
-      "AWS Red Team Specialist (Queued 0%)",
-    ],
   },
 ];
 

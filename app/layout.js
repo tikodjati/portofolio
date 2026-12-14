@@ -20,9 +20,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Kartiko Damar Jati | Security Engineer & /learn Notebook",
+  title: "Kartiko Damar Jati | Cybersecurity Engineer & Penetration Tester",
   description:
-    "Monochrome portfolio and public /learn notebook of Kartiko Damar Jati: penetration testing, Wazuh SIEM, CPTS, Rust/Solana smart contract auditing, and AWS Red Teaming.",
+    "Portfolio of Kartiko Damar Jati: cybersecurity engineering, web and network penetration testing, Wazuh SIEM, and Rust/Solana smart contract auditing.",
 };
 
 const THEME_INIT_SCRIPT =
