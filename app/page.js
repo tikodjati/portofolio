@@ -17,7 +17,6 @@ import {
   PROJECT_MEDIA,
 } from "../data/gallery";
 import { useSite } from "../components/SiteProvider";
-import LearnProgressTable from "../components/LearnProgressTable";
 import {
   FlowingThreads,
   MediaTemplateFrame,
@@ -85,18 +84,6 @@ export default function HomePage() {
                 {c.n === "GitHub" ? "@tikodjati" : c.n === "Email" ? ME.email : c.n}
               </a>
             ))}
-          </div>
-
-          <div className="hero-actions" style={{ marginTop: "20px", marginBottom: 0 }}>
-            <Link href="/learn" className="btn-primary">
-              {t.hero.ctaLearn}
-            </Link>
-            <Link href="/playground" className="btn-secondary">
-              {t.hero.ctaPlayground}
-            </Link>
-            <a href="#projects" className="btn-secondary">
-              {t.hero.ctaProjects}
-            </a>
           </div>
         </div>
 
@@ -292,34 +279,9 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          4. PUBLIC /LEARN PROGRESS & PLAYGROUND ENTRY
+          4. WHAT I BUILT (Asymmetric Crop-Mark Project Showcase)
          ========================================================= */}
-      <section id="learn-snapshot" className="band-white">
-        <div className="container">
-          <div className="learn-preview-header">
-            <div>
-              <p className="section-eyebrow">{t.learnPreview.eyebrow}</p>
-              <h2 className="section-heading">{t.learnPreview.heading}</h2>
-              <p className="section-lead">{t.learnPreview.subtitle}</p>
-            </div>
-            <div className="hero-actions" style={{ marginBottom: 0 }}>
-              <Link href="/learn" className="btn-primary">
-                {t.learnPreview.cta}
-              </Link>
-              <Link href="/playground" className="btn-secondary">
-                {t.learnPreview.playgroundCta}
-              </Link>
-            </div>
-          </div>
-
-          <LearnProgressTable lang={lang} />
-        </div>
-      </section>
-
-      {/* =========================================================
-          5. WHAT I BUILT (Asymmetric Crop-Mark Project Showcase)
-         ========================================================= */}
-      <section id="projects" className="band-subtle">
+      <section id="projects" className="band-white">
         <div className="container">
           <header className="built-header">
             <p className="section-eyebrow">{t.projects.eyebrow}</p>
@@ -386,9 +348,9 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          6. WORK RECORD TIMELINE + COMMUNITY ACCORDION
+          5. WORK RECORD TIMELINE + COMMUNITY ACCORDION
          ========================================================= */}
-      <section id="experience" className="band-white">
+      <section id="experience" className="band-subtle">
         <div className="container">
           <header className="built-header">
             <p className="section-eyebrow">{t.experience.eyebrow}</p>
@@ -476,9 +438,9 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          7. FIGURES (2-Column Masonry Gallery + Quote/Desc Templates)
+          6. FIGURES (2-Column Masonry Gallery + Quote/Desc Templates)
          ========================================================= */}
-      <section id="figures" className="band-subtle">
+      <section id="figures" className="band-white">
         <div className="container">
           <header className="built-header">
             <p className="section-eyebrow">{t.figures.eyebrow}</p>
@@ -506,9 +468,9 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================
-          8. CONTACT WITH FLOWING THREADS & EMAIL COPY BUTTON
+          7. CONTACT WITH FLOWING THREADS & EMAIL COPY BUTTON
          ========================================================= */}
-      <section id="contact" className="band-white contact-editorial">
+      <section id="contact" className="band-subtle contact-editorial">
         <FlowingThreads variant="contact" />
 
         <div className="container contact-editorial-inner">
@@ -541,12 +503,6 @@ export default function HomePage() {
             </div>
 
             <div className="contact-links">
-              <Link href="/learn" className="editorial-link">
-                /learn
-              </Link>
-              <Link href="/playground" className="editorial-link">
-                /playground
-              </Link>
               {CONTACT.filter((c) => c.n !== "Email").map((c) => (
                 <a
                   key={c.n}
